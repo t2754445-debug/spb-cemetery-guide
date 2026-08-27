@@ -1,0 +1,372 @@
+/* ─────────────────────────────────── шрифты, свои, без внешних запросов */
+@font-face{font-family:Alegreya;font-style:normal;font-weight:400;font-display:swap;
+  src:url(fonts/Alegreya-400-cyrillic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Alegreya;font-style:normal;font-weight:400;font-display:swap;
+  src:url(fonts/Alegreya-400-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
+@font-face{font-family:Alegreya;font-style:normal;font-weight:700;font-display:swap;
+  src:url(fonts/Alegreya-700-cyrillic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Alegreya;font-style:normal;font-weight:700;font-display:swap;
+  src:url(fonts/Alegreya-700-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;
+  src:url(fonts/GolosText-400-cyrillic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;
+  src:url(fonts/GolosText-400-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:500;font-display:swap;
+  src:url(fonts/GolosText-500-cyrillic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:500;font-display:swap;
+  src:url(fonts/GolosText-500-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;
+  src:url(fonts/GolosText-600-cyrillic.woff2) format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;
+  src:url(fonts/GolosText-600-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
+
+/* ─────────────────────────────────────────────── токены */
+:root{
+  --bg:#F4F8FB;
+  --ink:#1E252B;
+  --sky:#3F6E99;
+  --act:#2F5E86;
+  --line:#D9E3EB;
+  --warm:#F8F6F2;
+  --mute:#6B7B87;
+  --warmline:#C9B9A5;
+
+  --serif:'Alegreya', Georgia, 'Times New Roman', serif;
+  --sans:'Golos Text', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --col:1120px;
+  --gut:clamp(20px, 5vw, 56px);
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.62;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block}
+a{color:var(--act)}
+:focus-visible{outline:2px solid var(--act); outline-offset:3px}
+
+.wrap{max-width:var(--col); margin:0 auto; padding-inline:var(--gut)}
+.narrow{max-width:720px}
+
+/* ─────────────────────────────────────────────── типографика */
+h1,h2,h3{font-family:var(--serif); font-weight:700; line-height:1.12; margin:0; letter-spacing:-.01em}
+h1{font-size:clamp(38px, 7.2vw, 74px); letter-spacing:-.022em}
+h2{font-size:clamp(28px, 4.2vw, 42px)}
+h3{font-size:clamp(19px, 2.2vw, 23px); line-height:1.28}
+p{margin:0 0 1.05em}
+p:last-child{margin-bottom:0}
+strong{font-weight:600}
+
+.lead{font-family:var(--serif); font-size:clamp(19px, 2.5vw, 25px); line-height:1.5; color:#2B343C}
+
+/* надзаголовок: несёт метод, а не украшение */
+.eyebrow{
+  font-size:12px; font-weight:600; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--sky); margin:0 0 var(--s3);
+  display:flex; flex-wrap:wrap; gap:.5em 1em; align-items:baseline;
+}
+.eyebrow .how{color:var(--mute); font-weight:500; letter-spacing:.06em; text-transform:none; font-size:13px}
+
+/* метка происхождения числа */
+.tag{
+  display:inline-block; font-size:11px; font-weight:600; letter-spacing:.05em;
+  color:var(--mute); white-space:nowrap; vertical-align:.12em;
+  border:1px solid var(--line); border-radius:2px; padding:0 5px; margin-left:.45em;
+  background:#fff;
+}
+.tag.g{color:#8A6A52; border-color:var(--warmline); background:var(--warm)}
+
+/* ─────────────────────────────────────────────── секции */
+section{padding-block:var(--s6)}
+section.tight{padding-block:var(--s5)}
+.rule{border:0; border-top:1px solid var(--line); margin:0}
+.surface{background:var(--warm)}
+.deep{background:var(--sky); color:#fff}
+.deep h2,.deep h3{color:#fff}
+.deep .eyebrow{color:#C6DAEA}
+.deep .eyebrow .how{color:#AFC8DC}
+.deep .tag{background:transparent; border-color:rgba(255,255,255,.32); color:#D5E5F1}
+
+/* ─────────────────────────────────────────────── герой */
+.hero{padding-top:clamp(44px, 8vw, 88px); padding-bottom:var(--s5)}
+.hero .eyebrow{margin-bottom:var(--s4)}
+.hero h1{margin-bottom:var(--s3); max-width:13ch}
+.hero .lead{max-width:46ch; margin-bottom:var(--s4)}
+.hero-grid{display:grid; gap:var(--s5) var(--s5); align-items:start}
+@media (min-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)}
+  .hero{padding-bottom:var(--s6)}
+}
+
+.stats{display:flex; flex-wrap:wrap; gap:var(--s3) var(--s5); margin-top:var(--s4)}
+.stat{min-width:110px}
+.stat b{display:block; font-family:var(--serif); font-size:clamp(30px,4vw,42px); font-weight:700; line-height:1}
+.stat span{display:block; font-size:13px; color:var(--mute); margin-top:6px; letter-spacing:.01em}
+
+/* сигнатура: 65 настоящих контуров */
+.contours{
+  display:grid; gap:clamp(8px,1.3vw,15px);
+  grid-template-columns:repeat(auto-fill, minmax(min(62px,100%),1fr));
+}
+@media (min-width:1000px){ .contours{grid-template-columns:repeat(6, 1fr)} }
+@media (max-width:700px){ .contours{grid-template-columns:repeat(auto-fill, minmax(min(44px,100%),1fr)); gap:7px} }
+.contours svg{width:100%; height:auto; display:block; overflow:visible}
+.contours path{
+  fill:none; stroke:#B3C6D6; stroke-width:2.2;
+  stroke-linejoin:round; stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+}
+.contours .lead-shape path{stroke:var(--sky); stroke-width:3.4}
+.caption{
+  margin-top:var(--s3); font-size:14px; color:var(--mute); max-width:64ch; line-height:1.55;
+}
+.hero .caption{max-width:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .contours path{
+    stroke-dasharray:var(--len); stroke-dashoffset:var(--len);
+    animation:draw 1.1s cubic-bezier(.32,.72,.35,1) forwards;
+    animation-delay:calc(var(--i) * 26ms + 180ms);
+  }
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+
+/* ─────────────────────────────────────────────── отсев ниш */
+.sift{display:grid; gap:var(--s2); margin-top:var(--s4)}
+.sift-row{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s3);
+  align-items:baseline; padding:var(--s3) 0; border-top:1px solid var(--line);
+}
+.sift-row:last-child{border-bottom:1px solid var(--line)}
+.sift-row b{font-family:var(--serif); font-size:clamp(26px,3.4vw,36px); font-weight:700; line-height:1}
+.sift-row .what{color:var(--mute); font-size:15px}
+.sift-bar{grid-column:1/-1; height:5px; background:var(--line); border-radius:3px; overflow:hidden}
+.sift-bar i{display:block; height:100%; background:var(--sky); border-radius:3px}
+.sift-row.win b,.sift-row.win .sift-bar i{color:var(--act)}
+.sift-row.win .sift-bar i{background:var(--act)}
+
+/* ─────────────────────────────────────────────── таблицы */
+.tbl-scroll{overflow-x:auto; margin-top:var(--s4); -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse; width:100%; min-width:520px; font-size:15px}
+caption{text-align:left; font-size:14px; color:var(--mute); padding-bottom:var(--s2)}
+th,td{text-align:left; padding:11px 14px 11px 0; border-bottom:1px solid var(--line); vertical-align:baseline}
+th{font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); border-bottom-color:var(--ink)}
+td.num,th.num{text-align:right; padding-right:0; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.num:not(:last-child),th.num:not(:last-child){padding-right:36px}
+tbody tr:last-child td{border-bottom:0}
+.deep th{color:#C6DAEA; border-bottom-color:rgba(255,255,255,.55)}
+.deep td{border-bottom-color:rgba(255,255,255,.22)}
+tr.total td{font-weight:600; border-top:1px solid var(--ink); border-bottom:0}
+
+/* заполненность атрибута у конкурентов */
+.fill{display:inline-flex; align-items:center; gap:8px; white-space:nowrap}
+.fill i{width:34px; height:5px; background:var(--line); border-radius:3px; position:relative; overflow:hidden}
+.fill i::after{content:''; position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--sky)}
+.fill.zero i::after{background:var(--warmline)}
+.fill b{font-weight:500; font-size:13px; color:var(--mute)}
+
+/* ─────────────────────────────────────────────── карточки */
+.cards{display:grid; gap:var(--s3); margin-top:var(--s4);
+  grid-template-columns:repeat(auto-fit, minmax(min(238px,100%),1fr))}
+.card{background:#fff; border:1px solid var(--line); border-radius:3px; padding:var(--s3)}
+.card b{display:block; font-family:var(--serif); font-size:32px; font-weight:700; line-height:1; margin-bottom:10px}
+.card span{font-size:14px; color:var(--mute); line-height:1.5; display:block}
+.deep .card{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.24)}
+.deep .card span{color:#D5E5F1}
+.deep .note p,.deep .caption,.deep p{color:#DDEBF5}
+.deep .lead{color:#E4EFF7}
+.deep .rule,.deep hr{border-color:rgba(255,255,255,.28)}
+
+.notes{display:grid; gap:var(--s4); margin-top:var(--s4);
+  grid-template-columns:repeat(auto-fit, minmax(min(280px,100%),1fr))}
+.note h3{margin-bottom:10px}
+.note p{font-size:16px; color:#39434B}
+
+/* чем отличаемся: пары «утверждение — проверка», ритм другой, чем у карточек */
+.diff{margin:var(--s4) 0 0; display:grid; gap:0 var(--s5);
+  grid-template-columns:repeat(auto-fit, minmax(min(420px,100%),1fr))}
+.diff > div{padding:var(--s3) 0; border-top:1px solid var(--line)}
+.diff dt{font-family:var(--serif); font-size:clamp(20px,2.3vw,25px); font-weight:700; line-height:1.2; margin-bottom:8px}
+.diff dd{margin:0; font-size:16px; color:#39434B; max-width:44ch}
+
+a.btn{display:inline-block; margin-top:6px; padding:11px 20px; border-radius:3px;
+  background:var(--act); color:#fff; text-decoration:none; font-size:15px; font-weight:500}
+a.btn:hover{background:#27506F}
+
+/* риски */
+.notes.pairs{grid-template-columns:repeat(auto-fit, minmax(min(420px,100%),1fr)); gap:var(--s4) var(--s5)}
+.risk{border-left:3px solid var(--warmline); padding:2px 0 2px var(--s3)}
+.risk h3{margin-bottom:8px}
+.risk p{font-size:16px; color:#39434B}
+.risk p.fix{color:var(--mute); font-size:15px}
+
+/* роли */
+.roles{display:grid; gap:var(--s5); margin-top:var(--s4); grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.roles h3{padding-bottom:var(--s2); border-bottom:1px solid var(--line); margin-bottom:var(--s3)}
+.roles ul{margin:0; padding:0; list-style:none}
+.roles li{padding:9px 0 9px 22px; position:relative; font-size:16px; border-bottom:1px solid var(--line)}
+.roles li:last-child{border-bottom:0}
+.roles li::before{content:''; position:absolute; left:0; top:.92em; width:9px; height:1px; background:var(--sky)}
+
+/* план: здесь нумерация несёт смысл — это очередь */
+.plan{margin:var(--s4) 0 0; padding:0; list-style:none; counter-reset:step}
+.plan li{
+  counter-increment:step; display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:var(--s3); padding:var(--s3) 0; border-top:1px solid var(--line);
+}
+.plan li:last-child{border-bottom:1px solid var(--line)}
+.plan li::before{
+  content:counter(step,decimal-leading-zero);
+  font-family:var(--serif); font-size:20px; font-weight:700; color:var(--sky); line-height:1.4;
+}
+.plan h3{margin-bottom:4px}
+.plan p{font-size:15px; color:var(--mute); margin:0}
+
+/* прототип сайта в рамке */
+.frame{
+  margin-top:var(--s4); border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  background:#fff; box-shadow:0 1px 2px rgba(30,37,43,.05), 0 12px 32px -18px rgba(30,37,43,.28);
+}
+.frame-bar{
+  display:flex; align-items:center; gap:8px; padding:10px 14px;
+  border-bottom:1px solid var(--line); background:var(--warm);
+  font-size:12px; color:var(--mute); letter-spacing:.02em;
+}
+.frame-bar em{
+  font-style:normal; margin-left:auto; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+}
+.dot{width:9px; height:9px; border-radius:50%; background:var(--line)}
+.frame-view{max-height:min(74vh, 720px); overflow-y:auto; overscroll-behavior:contain}
+.frame-view img{width:100%}
+
+/* финал */
+.close{padding-block:var(--s6)}
+.close h2{max-width:18ch; margin-bottom:var(--s3)}
+footer{border-top:1px solid var(--line); padding-block:var(--s4); font-size:14px; color:var(--mute)}
+footer p{margin-bottom:.5em}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .sift-row{grid-template-columns:1fr; gap:var(--s1)}
+  .frame-view{max-height:64vh}
+}
+/* ══════════════════════════════════════════════════════════════════════
+   Компоненты многостраничника. Добавлено 27.08 при разбиении презентации
+   на разделы: одна страница — один вопрос.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────── шапка со сквозной навигацией */
+.topbar{border-bottom:1px solid var(--line); background:#fff}
+.topbar-in{
+  max-width:var(--col); margin:0 auto; padding:14px var(--gut);
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:10px var(--s3);
+}
+.topbar .home{
+  font-family:var(--serif); font-weight:700; font-size:19px;
+  color:var(--ink); text-decoration:none; white-space:nowrap;
+}
+.topbar nav{display:flex; flex-wrap:wrap; gap:6px 18px; margin-left:auto; font-size:14px}
+.topbar nav a{color:var(--mute); text-decoration:none}
+.topbar nav a:hover{color:var(--act); text-decoration:underline}
+.topbar nav a[aria-current]{color:var(--ink); font-weight:500}
+
+/* ─────────────────────────────────────────────── кнопка */
+.btn{
+  display:inline-block; padding:10px 18px; border:1px solid var(--act); border-radius:3px;
+  color:var(--act); text-decoration:none; font-size:15px; font-weight:500; background:#fff;
+}
+.btn:hover{background:var(--act); color:#fff}
+.deep .btn{border-color:rgba(255,255,255,.6); color:#fff; background:transparent}
+.deep .btn:hover{background:#fff; color:var(--sky)}
+
+/* ─────────────────────────────────────────────── карта разделов на главной */
+.hub{
+  display:grid; gap:var(--s2); margin-top:var(--s4); counter-reset:hubn;
+  grid-template-columns:repeat(auto-fill, minmax(min(330px,100%),1fr));
+}
+.hub-card{
+  counter-increment:hubn; display:block; position:relative;
+  background:#fff; border:1px solid var(--line); border-radius:3px;
+  padding:var(--s3) var(--s3) var(--s3) 58px; text-decoration:none; color:inherit;
+}
+.hub-card::before{
+  content:counter(hubn,decimal-leading-zero); position:absolute; left:var(--s3); top:var(--s3);
+  font-family:var(--serif); font-size:19px; font-weight:700; color:var(--sky); line-height:1.25;
+}
+.hub-card:hover{border-color:var(--act); box-shadow:0 1px 2px rgba(30,37,43,.05), 0 10px 26px -20px rgba(30,37,43,.5)}
+.hub-card h3{margin-bottom:6px}
+.hub-card p{font-size:15px; color:var(--mute); margin:0 0 10px; line-height:1.5}
+.hub-card .key{font-size:14px; color:var(--act); font-weight:500}
+
+/* ─────────────────────────────────────────────── переход к следующему разделу */
+.pager{
+  display:flex; flex-wrap:wrap; gap:var(--s2) var(--s4); justify-content:space-between;
+  align-items:baseline; border-top:1px solid var(--line); padding-block:var(--s4);
+}
+.pager a{font-size:15px}
+.pager .next{font-family:var(--serif); font-size:20px; font-weight:700}
+
+/* ─────────────────────────────────────────────── строка-расшифровка под таблицей */
+.gloss{margin-top:var(--s4); display:grid; gap:0}
+.gloss > div{padding:var(--s3) 0; border-top:1px solid var(--line)}
+.gloss > div:last-child{border-bottom:1px solid var(--line)}
+.gloss dt{font-weight:600; font-size:16px; margin-bottom:6px}
+.gloss dd{margin:0; font-size:16px; color:#39434B; max-width:74ch}
+.gloss dd + dd{margin-top:6px; color:var(--mute); font-size:15px}
+
+/* ─────────────────────────────────────────────── шкала занятости выдачи */
+.bar{display:flex; align-items:center; gap:10px; white-space:nowrap}
+.bar i{width:120px; height:6px; background:var(--line); border-radius:3px; position:relative; overflow:hidden; flex:none}
+.bar i::after{content:''; position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--sky); border-radius:3px}
+.bar.hot i::after{background:#A8623F}
+.bar.cool i::after{background:#4F8A63}
+.bar b{font-weight:500; font-size:14px; color:var(--mute); font-variant-numeric:tabular-nums}
+@media (max-width:640px){ .bar i{width:70px} }
+
+/* ─────────────────────────────────────────────── строка «вход / объём / деньги» */
+tr.dead td{color:var(--mute)}
+tr.dead td:first-child{text-decoration:line-through; text-decoration-color:var(--warmline)}
+
+/* ─────────────────────────────────────────────── врезка «что это значит» */
+.aside{
+  margin-top:var(--s4); padding:var(--s3) var(--s4); background:var(--warm);
+  border-left:3px solid var(--warmline); border-radius:0 3px 3px 0;
+}
+.aside h3{font-size:19px; margin-bottom:8px}
+.aside p{font-size:16px; color:#39434B}
+.aside p:last-child{margin-bottom:0}
+.deep .aside{background:rgba(255,255,255,.08); border-left-color:rgba(255,255,255,.5)}
+
+/* ─────────────────────────────────────────────── заглушка под текст, которого ещё нет */
+.stub{
+  margin-top:var(--s4); padding:var(--s4); border:1px dashed var(--warmline);
+  border-radius:3px; background:var(--warm); color:var(--mute); font-size:16px;
+}
+.stub b{display:block; font-family:var(--serif); font-size:20px; color:var(--ink); margin-bottom:8px}
+
+/* ─────────────────────────────────────────────── список разделов сайта */
+.sitemap{display:grid; gap:var(--s4); margin-top:var(--s4);
+  grid-template-columns:repeat(auto-fit, minmax(min(205px,100%),1fr))}
+.sitemap h3{font-size:19px; padding-bottom:10px; border-bottom:1px solid var(--line); margin-bottom:12px}
+.sitemap ul{margin:0; padding:0; list-style:none; font-size:15px}
+.sitemap li{padding:5px 0; color:#39434B}
+.sitemap li span{color:var(--mute); font-size:13px}
+.deep .sitemap h3{border-bottom-color:rgba(255,255,255,.35)}
+.deep .sitemap li{color:#DDEBF5}
+.deep .sitemap li span{color:#AFC8DC}

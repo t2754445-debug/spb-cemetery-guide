@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Справочник кладбищ Петербурга</title>
-<meta name="description" content="Предложение о партнёрстве: справочник кладбищ Петербурга и Ленинградской области. Как выбрали нишу, что уже собрано, где деньги, какие риски.">
+<meta name="description" content="Предложение о партнёрстве: справочник кладбищ Петербурга и Ленинградской области. Как выбрали нишу, что уже собрано, сколько придёт людей, где деньги, какие риски.">
 <meta name="robots" content="noindex">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://t2754445-debug.github.io/spb-cemetery-guide/">
 <meta property="og:title" content="Справочник кладбищ Петербурга">
-<meta property="og:description" content="Предложение о партнёрстве. Ниша выбрана отсевом 233 гипотез, данные собраны, сайт готов. Что собрано, где деньги, какие риски.">
+<meta property="og:description" content="Предложение о партнёрстве. Ниша выбрана отсевом 233 гипотез, данные собраны, сайт готов. Что собрано, сколько придёт людей, где деньги, какие риски.">
 <meta property="og:image" content="https://t2754445-debug.github.io/spb-cemetery-guide/assets/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -25,285 +25,30 @@
 <meta property="og:image:alt" content="Справочник кладбищ Петербурга: 65 кладбищ, 113 страниц, топ-3 занято на 4 %, спрос +39 % за два года">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Справочник кладбищ Петербурга">
-<meta name="twitter:description" content="Предложение о партнёрстве. Что собрано, где деньги, какие риски.">
+<meta name="twitter:description" content="Предложение о партнёрстве. Что собрано, сколько придёт людей, где деньги, какие риски.">
 <meta name="twitter:image" content="https://t2754445-debug.github.io/spb-cemetery-guide/assets/og.png">
 <link rel="preload" href="assets/fonts/Alegreya-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/GolosText-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* ─────────────────────────────────── шрифты, свои, без внешних запросов */
-@font-face{font-family:Alegreya;font-style:normal;font-weight:400;font-display:swap;
-  src:url(assets/fonts/Alegreya-400-cyrillic.woff2) format("woff2");
-  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Alegreya;font-style:normal;font-weight:400;font-display:swap;
-  src:url(assets/fonts/Alegreya-400-latin.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
-@font-face{font-family:Alegreya;font-style:normal;font-weight:700;font-display:swap;
-  src:url(assets/fonts/Alegreya-700-cyrillic.woff2) format("woff2");
-  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Alegreya;font-style:normal;font-weight:700;font-display:swap;
-  src:url(assets/fonts/Alegreya-700-latin.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
-@font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;
-  src:url(assets/fonts/GolosText-400-cyrillic.woff2) format("woff2");
-  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;
-  src:url(assets/fonts/GolosText-400-latin.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
-@font-face{font-family:"Golos Text";font-style:normal;font-weight:500;font-display:swap;
-  src:url(assets/fonts/GolosText-500-cyrillic.woff2) format("woff2");
-  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Golos Text";font-style:normal;font-weight:500;font-display:swap;
-  src:url(assets/fonts/GolosText-500-latin.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
-@font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;
-  src:url(assets/fonts/GolosText-600-cyrillic.woff2) format("woff2");
-  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;
-  src:url(assets/fonts/GolosText-600-latin.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+2010-2027,U+2030-205E}
-
-/* ─────────────────────────────────────────────── токены */
-:root{
-  --bg:#F4F8FB;
-  --ink:#1E252B;
-  --sky:#3F6E99;
-  --act:#2F5E86;
-  --line:#D9E3EB;
-  --warm:#F8F6F2;
-  --mute:#6B7B87;
-  --warmline:#C9B9A5;
-
-  --serif:'Alegreya', Georgia, 'Times New Roman', serif;
-  --sans:'Golos Text', -apple-system, 'Segoe UI', Roboto, sans-serif;
-
-  --col:1120px;
-  --gut:clamp(20px, 5vw, 56px);
-  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
-}
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--sans); font-size:17px; line-height:1.62;
-  font-variant-numeric:tabular-nums;
-  -webkit-font-smoothing:antialiased;
-}
-img{max-width:100%; display:block}
-a{color:var(--act)}
-:focus-visible{outline:2px solid var(--act); outline-offset:3px}
-
-.wrap{max-width:var(--col); margin:0 auto; padding-inline:var(--gut)}
-.narrow{max-width:720px}
-
-/* ─────────────────────────────────────────────── типографика */
-h1,h2,h3{font-family:var(--serif); font-weight:700; line-height:1.12; margin:0; letter-spacing:-.01em}
-h1{font-size:clamp(38px, 7.2vw, 74px); letter-spacing:-.022em}
-h2{font-size:clamp(28px, 4.2vw, 42px)}
-h3{font-size:clamp(19px, 2.2vw, 23px); line-height:1.28}
-p{margin:0 0 1.05em}
-p:last-child{margin-bottom:0}
-strong{font-weight:600}
-
-.lead{font-family:var(--serif); font-size:clamp(19px, 2.5vw, 25px); line-height:1.5; color:#2B343C}
-
-/* надзаголовок: несёт метод, а не украшение */
-.eyebrow{
-  font-size:12px; font-weight:600; letter-spacing:.13em; text-transform:uppercase;
-  color:var(--sky); margin:0 0 var(--s3);
-  display:flex; flex-wrap:wrap; gap:.5em 1em; align-items:baseline;
-}
-.eyebrow .how{color:var(--mute); font-weight:500; letter-spacing:.06em; text-transform:none; font-size:13px}
-
-/* метка происхождения числа */
-.tag{
-  display:inline-block; font-size:11px; font-weight:600; letter-spacing:.05em;
-  color:var(--mute); white-space:nowrap; vertical-align:.12em;
-  border:1px solid var(--line); border-radius:2px; padding:0 5px; margin-left:.45em;
-  background:#fff;
-}
-.tag.g{color:#8A6A52; border-color:var(--warmline); background:var(--warm)}
-
-/* ─────────────────────────────────────────────── секции */
-section{padding-block:var(--s6)}
-section.tight{padding-block:var(--s5)}
-.rule{border:0; border-top:1px solid var(--line); margin:0}
-.surface{background:var(--warm)}
-.deep{background:var(--sky); color:#fff}
-.deep h2,.deep h3{color:#fff}
-.deep .eyebrow{color:#C6DAEA}
-.deep .eyebrow .how{color:#AFC8DC}
-.deep .tag{background:transparent; border-color:rgba(255,255,255,.32); color:#D5E5F1}
-
-/* ─────────────────────────────────────────────── герой */
-.hero{padding-top:clamp(44px, 8vw, 88px); padding-bottom:var(--s5)}
-.hero .eyebrow{margin-bottom:var(--s4)}
-.hero h1{margin-bottom:var(--s3); max-width:13ch}
-.hero .lead{max-width:46ch; margin-bottom:var(--s4)}
-.hero-grid{display:grid; gap:var(--s5) var(--s5); align-items:start}
-@media (min-width:1000px){
-  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)}
-  .hero{padding-bottom:var(--s6)}
-}
-
-.stats{display:flex; flex-wrap:wrap; gap:var(--s3) var(--s5); margin-top:var(--s4)}
-.stat{min-width:110px}
-.stat b{display:block; font-family:var(--serif); font-size:clamp(30px,4vw,42px); font-weight:700; line-height:1}
-.stat span{display:block; font-size:13px; color:var(--mute); margin-top:6px; letter-spacing:.01em}
-
-/* сигнатура: 65 настоящих контуров */
-.contours{
-  display:grid; gap:clamp(8px,1.3vw,15px);
-  grid-template-columns:repeat(auto-fill, minmax(min(62px,100%),1fr));
-}
-@media (min-width:1000px){ .contours{grid-template-columns:repeat(6, 1fr)} }
-@media (max-width:700px){ .contours{grid-template-columns:repeat(auto-fill, minmax(min(44px,100%),1fr)); gap:7px} }
-.contours svg{width:100%; height:auto; display:block; overflow:visible}
-.contours path{
-  fill:none; stroke:#B3C6D6; stroke-width:2.2;
-  stroke-linejoin:round; stroke-linecap:round;
-  vector-effect:non-scaling-stroke;
-}
-.contours .lead-shape path{stroke:var(--sky); stroke-width:3.4}
-.caption{
-  margin-top:var(--s3); font-size:14px; color:var(--mute); max-width:64ch; line-height:1.55;
-}
-.hero .caption{max-width:none}
-
-@media (prefers-reduced-motion:no-preference){
-  .contours path{
-    stroke-dasharray:var(--len); stroke-dashoffset:var(--len);
-    animation:draw 1.1s cubic-bezier(.32,.72,.35,1) forwards;
-    animation-delay:calc(var(--i) * 26ms + 180ms);
-  }
-  @keyframes draw{to{stroke-dashoffset:0}}
-}
-
-/* ─────────────────────────────────────────────── отсев ниш */
-.sift{display:grid; gap:var(--s2); margin-top:var(--s4)}
-.sift-row{
-  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s3);
-  align-items:baseline; padding:var(--s3) 0; border-top:1px solid var(--line);
-}
-.sift-row:last-child{border-bottom:1px solid var(--line)}
-.sift-row b{font-family:var(--serif); font-size:clamp(26px,3.4vw,36px); font-weight:700; line-height:1}
-.sift-row .what{color:var(--mute); font-size:15px}
-.sift-bar{grid-column:1/-1; height:5px; background:var(--line); border-radius:3px; overflow:hidden}
-.sift-bar i{display:block; height:100%; background:var(--sky); border-radius:3px}
-.sift-row.win b,.sift-row.win .sift-bar i{color:var(--act)}
-.sift-row.win .sift-bar i{background:var(--act)}
-
-/* ─────────────────────────────────────────────── таблицы */
-.tbl-scroll{overflow-x:auto; margin-top:var(--s4); -webkit-overflow-scrolling:touch}
-table{border-collapse:collapse; width:100%; min-width:520px; font-size:15px}
-caption{text-align:left; font-size:14px; color:var(--mute); padding-bottom:var(--s2)}
-th,td{text-align:left; padding:11px 14px 11px 0; border-bottom:1px solid var(--line); vertical-align:baseline}
-th{font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); border-bottom-color:var(--ink)}
-td.num,th.num{text-align:right; padding-right:0; font-variant-numeric:tabular-nums; white-space:nowrap}
-td.num:not(:last-child),th.num:not(:last-child){padding-right:36px}
-tbody tr:last-child td{border-bottom:0}
-.deep th{color:#C6DAEA; border-bottom-color:rgba(255,255,255,.55)}
-.deep td{border-bottom-color:rgba(255,255,255,.22)}
-tr.total td{font-weight:600; border-top:1px solid var(--ink); border-bottom:0}
-
-/* заполненность атрибута у конкурентов */
-.fill{display:inline-flex; align-items:center; gap:8px; white-space:nowrap}
-.fill i{width:34px; height:5px; background:var(--line); border-radius:3px; position:relative; overflow:hidden}
-.fill i::after{content:''; position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--sky)}
-.fill.zero i::after{background:var(--warmline)}
-.fill b{font-weight:500; font-size:13px; color:var(--mute)}
-
-/* ─────────────────────────────────────────────── карточки */
-.cards{display:grid; gap:var(--s3); margin-top:var(--s4);
-  grid-template-columns:repeat(auto-fit, minmax(min(238px,100%),1fr))}
-.card{background:#fff; border:1px solid var(--line); border-radius:3px; padding:var(--s3)}
-.card b{display:block; font-family:var(--serif); font-size:32px; font-weight:700; line-height:1; margin-bottom:10px}
-.card span{font-size:14px; color:var(--mute); line-height:1.5; display:block}
-.deep .card{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.24)}
-.deep .card span{color:#D5E5F1}
-.deep .note p,.deep .caption,.deep p{color:#DDEBF5}
-.deep .lead{color:#E4EFF7}
-.deep .rule,.deep hr{border-color:rgba(255,255,255,.28)}
-
-.notes{display:grid; gap:var(--s4); margin-top:var(--s4);
-  grid-template-columns:repeat(auto-fit, minmax(min(280px,100%),1fr))}
-.note h3{margin-bottom:10px}
-.note p{font-size:16px; color:#39434B}
-
-/* чем отличаемся: пары «утверждение — проверка», ритм другой, чем у карточек */
-.diff{margin:var(--s4) 0 0; display:grid; gap:0 var(--s5);
-  grid-template-columns:repeat(auto-fit, minmax(min(420px,100%),1fr))}
-.diff > div{padding:var(--s3) 0; border-top:1px solid var(--line)}
-.diff dt{font-family:var(--serif); font-size:clamp(20px,2.3vw,25px); font-weight:700; line-height:1.2; margin-bottom:8px}
-.diff dd{margin:0; font-size:16px; color:#39434B; max-width:44ch}
-
-a.btn{display:inline-block; margin-top:6px; padding:11px 20px; border-radius:3px;
-  background:var(--act); color:#fff; text-decoration:none; font-size:15px; font-weight:500}
-a.btn:hover{background:#27506F}
-
-/* риски */
-.notes.pairs{grid-template-columns:repeat(auto-fit, minmax(min(420px,100%),1fr)); gap:var(--s4) var(--s5)}
-.risk{border-left:3px solid var(--warmline); padding:2px 0 2px var(--s3)}
-.risk h3{margin-bottom:8px}
-.risk p{font-size:16px; color:#39434B}
-.risk p.fix{color:var(--mute); font-size:15px}
-
-/* роли */
-.roles{display:grid; gap:var(--s5); margin-top:var(--s4); grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-.roles h3{padding-bottom:var(--s2); border-bottom:1px solid var(--line); margin-bottom:var(--s3)}
-.roles ul{margin:0; padding:0; list-style:none}
-.roles li{padding:9px 0 9px 22px; position:relative; font-size:16px; border-bottom:1px solid var(--line)}
-.roles li:last-child{border-bottom:0}
-.roles li::before{content:''; position:absolute; left:0; top:.92em; width:9px; height:1px; background:var(--sky)}
-
-/* план: здесь нумерация несёт смысл — это очередь */
-.plan{margin:var(--s4) 0 0; padding:0; list-style:none; counter-reset:step}
-.plan li{
-  counter-increment:step; display:grid; grid-template-columns:auto minmax(0,1fr);
-  gap:var(--s3); padding:var(--s3) 0; border-top:1px solid var(--line);
-}
-.plan li:last-child{border-bottom:1px solid var(--line)}
-.plan li::before{
-  content:counter(step,decimal-leading-zero);
-  font-family:var(--serif); font-size:20px; font-weight:700; color:var(--sky); line-height:1.4;
-}
-.plan h3{margin-bottom:4px}
-.plan p{font-size:15px; color:var(--mute); margin:0}
-
-/* прототип сайта в рамке */
-.frame{
-  margin-top:var(--s4); border:1px solid var(--line); border-radius:4px; overflow:hidden;
-  background:#fff; box-shadow:0 1px 2px rgba(30,37,43,.05), 0 12px 32px -18px rgba(30,37,43,.28);
-}
-.frame-bar{
-  display:flex; align-items:center; gap:8px; padding:10px 14px;
-  border-bottom:1px solid var(--line); background:var(--warm);
-  font-size:12px; color:var(--mute); letter-spacing:.02em;
-}
-.frame-bar em{
-  font-style:normal; margin-left:auto; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
-}
-.dot{width:9px; height:9px; border-radius:50%; background:var(--line)}
-.frame-view{max-height:min(74vh, 720px); overflow-y:auto; overscroll-behavior:contain}
-.frame-view img{width:100%}
-
-/* финал */
-.close{padding-block:var(--s6)}
-.close h2{max-width:18ch; margin-bottom:var(--s3)}
-footer{border-top:1px solid var(--line); padding-block:var(--s4); font-size:14px; color:var(--mute)}
-footer p{margin-bottom:.5em}
-
-@media (max-width:640px){
-  body{font-size:16px}
-  .sift-row{grid-template-columns:1fr; gap:var(--s1)}
-  .frame-view{max-height:64vh}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="home" href="index.html">Справочник кладбищ Петербурга</a>
+    <nav>
+      <a href="kak-vybirali.html">Ниша</a>
+      <a href="dannye.html">Данные</a>
+      <a href="sayt.html">Сайт</a>
+      <a href="trafik.html">Трафик</a>
+      <a href="dengi.html">Деньги</a>
+      <a href="plan.html">План</a>
+    </nav>
+  </div>
+</header>
+
 <!-- ───────────────────────────────────────────── герой -->
-<header class="hero wrap">
+<section class="hero wrap">
   <p class="eyebrow">Предложение о партнёрстве <span class="how">Санкт-Петербург и Ленинградская область · август 2026</span></p>
   <div class="hero-grid">
     <div>
@@ -317,449 +62,165 @@ footer p{margin-bottom:.5em}
       </div>
     </div>
     <div>
-  <div class="contours" aria-hidden="true"><svg class="lead-shape" viewBox="0 0 100 100" style="--i:0"><title>Смоленское кладбище</title><path d="M72.7,29.4 L77.4,26.9 76.2,23.5 84.9,20.0 83.9,17.7 79.0,15.8 72.2,9.9 67.7,9.7 59.1,12.9 36.3,27.3 30.4,29.4 8.5,44.0 8.0,45.1 8.7,46.3 34.5,88.0 40.1,85.8 41.5,86.1 44.6,90.6 92.0,62.9 72.7,29.4z" style="--len:266"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:1"><title>Богословское кладбище</title><path d="M8.0,60.6 L15.7,31.9 15.4,29.3 14.0,27.5 13.8,24.3 48.6,26.7 92.0,37.0 78.2,68.8 44.9,58.1 32.9,75.7 8.0,60.6z" style="--len:237"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:2"><title>Южное кладбище</title><path d="M14.5,46.0 L19.3,50.4 25.6,45.3 28.5,48.1 33.7,42.1 40.2,28.3 45.5,14.6 46.9,8.0 61.6,18.7 53.1,29.2 69.0,39.3 90.3,56.5 65.5,92.0 48.6,79.8 51.0,76.3 49.9,75.5 48.4,77.5 47.0,76.5 46.3,77.5 40.0,74.1 43.0,69.5 38.4,66.3 35.1,71.2 9.7,53.2 14.5,46.0z" style="--len:280"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:3"><title>Северное кладбище</title><path d="M12.5,57.4 L8.0,48.0 8.4,44.7 10.3,41.9 8.7,39.4 12.5,33.3 12.1,31.5 20.8,26.2 34.9,23.3 39.3,21.4 40.1,22.0 45.2,21.1 62.4,16.5 64.5,17.2 69.1,17.0 72.3,24.7 73.4,24.5 74.4,25.9 73.0,26.8 70.9,31.4 72.7,32.7 74.2,30.8 75.2,31.4 75.1,33.8 78.5,37.4 77.9,38.1 82.4,48.7 81.0,49.4 78.5,52.8 79.2,54.0 79.0,55.1 80.4,57.1 85.6,55.1 92.0,70.5 60.4,83.5 33.1,76.6 29.0,70.1 20.9,73.5 17.6,67.3 24.0,64.4 22.9,61.8 24.8,61.0 21.6,53.2 15.4,56.0 15.8,56.9 14.7,57.4 14.3,56.6 12.5,57.4z" style="--len:284"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:4"><title>Серафимовское кладбище</title><path d="M49.1,8.1 L56.4,10.0 59.4,35.2 61.7,36.9 66.6,37.2 67.8,41.8 70.0,41.0 70.4,42.1 72.0,41.7 80.9,70.3 77.6,88.1 72.5,87.8 72.2,92.0 53.2,88.6 53.4,67.2 19.7,67.1 19.1,56.0 42.4,49.5 39.2,8.3 49.1,8.1z" style="--len:269"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:5"><title>Пискарёвское мемориальное кладбище</title><path d="M35.0,11.5 L71.1,30.3 70.6,31.3 92.0,43.4 70.6,84.0 71.6,84.6 70.5,86.6 69.2,86.5 68.2,88.5 47.3,85.5 47.6,84.9 45.0,83.7 44.7,84.3 38.2,80.5 36.6,84.0 15.9,80.6 13.7,78.6 15.3,72.5 22.3,62.0 8.4,52.6 8.1,50.4 30.2,20.6 35.0,11.5z" style="--len:265"/></svg><svg viewBox="0 0 100 100" style="--i:6"><title>Новодевичье кладбище</title><path d="M19.7,56.3 L19.4,50.9 16.7,51.0 16.5,46.0 17.8,45.9 17.6,42.1 16.2,42.2 15.8,24.8 16.7,24.7 16.2,8.7 40.6,8.0 48.5,15.5 48.7,20.6 67.7,44.5 80.7,34.4 84.2,39.2 83.1,46.0 77.2,58.5 52.8,79.5 41.8,85.5 41.0,84.9 31.4,92.0 30.5,91.2 31.5,76.1 21.0,76.4 19.7,56.3z" style="--len:273"/></svg><svg viewBox="0 0 100 100" style="--i:7"><title>Волковское кладбище</title><path d="M36.8,92.0 L18.0,82.8 31.2,53.4 32.3,52.9 33.6,53.7 34.9,51.4 44.9,54.9 47.1,49.9 40.4,47.3 41.4,44.9 40.9,44.7 50.7,21.4 51.8,21.6 52.9,20.7 53.8,18.5 53.1,16.5 57.1,8.5 58.5,8.0 82.0,19.0 81.7,23.4 77.5,28.3 75.2,36.0 75.2,38.0 79.7,50.8 79.9,54.0 78.7,56.3 75.3,57.6 68.6,55.6 64.4,57.2 63.0,60.1 60.9,68.4 59.9,69.1 60.2,69.7 58.3,72.7 54.3,76.3 49.0,78.3 45.0,81.5 42.3,83.9 36.8,92.0z" style="--len:256"/></svg><svg viewBox="0 0 100 100" style="--i:8"><title>Большеохтинское кладбище</title><path d="M88.6,52.5 L91.6,16.3 80.0,16.7 80.1,20.8 67.1,23.1 66.4,19.7 53.1,22.9 53.7,25.5 46.3,27.3 46.1,26.5 40.2,25.9 11.1,33.1 8.3,61.3 10.8,61.5 10.5,66.3 9.0,66.1 8.2,71.3 8.0,76.5 8.8,80.7 9.4,81.6 30.1,83.7 72.5,62.5 71.0,59.8 72.8,56.9 77.2,53.2 88.6,52.5z" style="--len:274"/></svg><svg viewBox="0 0 100 100" style="--i:9"><title>Ковалёвское кладбище</title><path d="M72.7,72.7 L92.0,51.0 67.2,20.4 66.2,20.9 61.2,14.9 51.9,15.3 40.3,24.1 31.6,29.2 27.1,32.8 27.3,34.4 18.0,42.1 8.0,52.3 8.0,56.4 11.4,59.2 14.6,60.2 16.6,63.1 21.6,64.7 27.5,65.4 29.4,67.1 28.2,73.5 46.6,75.6 47.1,77.6 49.8,78.4 60.1,85.4 65.3,80.2 60.3,76.4 61.8,74.4 63.0,75.2 66.5,75.2 70.0,70.2 72.7,72.7z" style="--len:247"/></svg><svg viewBox="0 0 100 100" style="--i:10"><title>Красненькое кладбище</title><path d="M92.0,36.8 L81.2,73.3 77.4,74.8 74.1,75.1 43.9,58.6 19.9,44.3 12.9,44.2 11.8,40.5 8.0,37.6 14.8,24.9 63.3,26.1 77.6,27.2 82.5,29.8 92.0,36.8z" style="--len:218"/></svg><svg viewBox="0 0 100 100" style="--i:11"><title>Казанское кладбище (Пушкин)</title><path d="M34.9,8.0 L58.7,9.4 60.2,10.6 69.3,13.8 79.5,18.8 76.4,25.8 79.9,27.2 81.7,19.4 90.7,21.6 83.6,43.0 85.7,44.1 82.3,50.5 70.4,77.7 68.7,81.2 68.0,80.9 62.8,92.0 30.4,74.9 29.7,71.7 32.5,40.7 9.3,39.3 13.3,28.6 33.3,29.7 34.9,8.0z" style="--len:302"/></svg><svg viewBox="0 0 100 100" style="--i:12"><title>Никольское кладбище</title><path d="M29.3,42.2 L44.0,78.1 45.7,77.3 48.4,80.4 54.6,92.0 81.9,80.6 72.1,51.9 68.1,43.6 53.8,26.7 33.1,8.0 18.1,11.3 18.8,13.1 18.1,13.4 29.3,42.2z" style="--len:226"/></svg><svg viewBox="0 0 100 100" style="--i:13"><title>Белоостровское кладбище</title><path d="M81.2,64.4 L92.0,38.2 8.0,35.6 81.2,64.4z" style="--len:191"/></svg><svg viewBox="0 0 100 100" style="--i:14"><title>Смоленское лютеранское кладбище</title><path d="M17.2,25.1 L16.3,12.8 17.0,12.7 17.0,11.4 22.4,10.7 24.6,9.0 55.4,8.0 60.1,16.8 63.1,16.5 66.5,22.8 72.8,38.8 72.7,40.5 82.7,59.3 90.8,82.0 84.1,85.1 83.1,81.8 72.4,85.6 73.3,88.3 60.8,92.0 45.4,46.1 42.1,44.3 9.2,36.1 9.5,32.9 13.5,30.7 17.1,27.5 17.9,26.6 17.2,25.1z" style="--len:277"/></svg><svg viewBox="0 0 100 100" style="--i:15"><title>Комаровское кладбище</title><path d="M56.8,92.0 L25.3,80.9 43.6,8.0 74.7,14.0 62.2,75.4 56.8,92.0z" style="--len:220"/></svg><svg viewBox="0 0 100 100" style="--i:16"><title>Тихвинское кладбище</title><path d="M35.7,12.6 L25.1,32.6 26.8,35.1 24.8,38.0 22.6,38.3 17.4,48.6 10.9,64.4 8.9,71.3 8.0,77.4 8.9,84.0 14.5,89.6 33.1,83.3 41.8,79.2 92.0,44.7 75.4,13.2 72.8,14.2 70.3,13.6 65.4,10.4 59.8,12.9 52.7,14.7 43.1,14.7 35.7,12.6z" style="--len:256"/></svg><svg viewBox="0 0 100 100" style="--i:17"><title>Киновиевское кладбище</title><path d="M30.6,14.6 L35.1,11.6 40.9,9.4 47.5,8.7 52.8,9.3 81.5,25.0 92.0,33.6 53.6,74.3 51.0,72.1 43.1,80.6 42.5,82.5 35.2,91.3 31.9,88.6 36.0,84.1 31.9,80.2 32.0,78.8 36.5,73.7 30.4,68.7 29.2,69.9 30.8,71.2 30.6,72.0 22.6,80.0 18.7,76.4 33.8,59.6 8.0,39.4 23.9,22.6 23.3,21.9 30.6,14.6z" style="--len:297"/></svg><svg viewBox="0 0 100 100" style="--i:18"><title>Лазаревское кладбище</title><path d="M71.1,33.4 L86.3,67.6 63.3,78.6 38.7,92.0 19.0,55.3 20.5,50.7 19.5,47.4 13.7,43.6 15.8,39.7 17.2,34.7 17.1,24.2 59.8,8.0 71.1,33.4z" style="--len:241"/></svg><svg viewBox="0 0 100 100" style="--i:19"><title>Еврейское кладбище</title><path d="M44.2,90.2 L60.6,41.0 67.0,43.0 73.6,24.4 69.4,21.7 67.5,25.5 61.0,23.2 63.6,18.6 45.1,8.0 27.1,60.1 26.4,65.2 27.6,68.9 40.3,89.5 42.3,92.0 44.2,90.2z" style="--len:215"/></svg><svg viewBox="0 0 100 100" style="--i:20"><title>Шуваловское кладбище</title><path d="M24.3,92.0 L22.6,82.8 23.2,72.2 22.3,65.0 22.5,60.5 41.7,29.9 46.4,18.4 52.7,10.7 62.1,8.0 65.1,13.4 69.5,16.5 71.6,15.1 76.4,27.5 77.3,27.5 77.7,38.6 75.3,43.5 77.1,48.6 69.0,54.8 59.8,70.2 24.3,92.0z" style="--len:220"/></svg><svg viewBox="0 0 100 100" style="--i:21"><title>Александровское кладбище</title><path d="M22.4,36.7 L30.0,56.3 30.9,55.9 31.1,56.6 24.5,58.4 8.0,65.0 10.4,70.9 10.8,73.8 32.0,74.4 44.6,76.3 57.0,79.1 79.3,85.9 83.9,75.9 89.7,69.4 92.0,65.3 87.6,60.3 83.5,58.8 78.7,49.2 85.4,36.8 89.8,35.1 90.1,34.0 91.7,33.3 89.2,26.1 82.4,14.1 73.7,16.6 54.9,24.0 39.4,29.0 33.1,29.9 30.8,31.4 30.2,32.7 23.9,35.2 22.4,36.7z" style="--len:281"/></svg><svg viewBox="0 0 100 100" style="--i:22"><title>Пороховское кладбище</title><path d="M35.2,15.4 L59.1,16.5 86.0,21.3 92.0,19.4 89.7,35.5 79.1,74.5 74.9,76.3 58.7,76.6 48.8,77.7 34.8,83.4 27.4,84.6 10.9,80.3 8.9,78.4 8.0,74.9 12.5,57.3 33.9,18.9 35.2,15.4z" style="--len:257"/></svg><svg viewBox="0 0 100 100" style="--i:23"><title>Малоохтинское кладбище</title><path d="M19.4,23.2 L25.9,19.5 52.1,8.0 59.7,13.6 85.6,62.2 36.4,92.0 17.0,57.3 19.9,55.8 17.0,50.3 23.3,47.1 21.2,43.1 25.7,40.5 23.5,36.3 20.0,38.3 19.7,37.5 18.2,38.3 14.4,31.9 19.4,23.2z" style="--len:253"/></svg><svg viewBox="0 0 100 100" style="--i:24"><title>Кузьмоловское кладбище</title><path d="M17.5,91.3 L15.3,91.5 13.1,90.8 14.0,87.6 15.7,88.3 34.1,58.6 33.4,54.6 75.3,10.3 77.4,11.8 78.7,10.1 81.1,11.2 83.1,8.0 86.9,10.3 86.9,12.1 84.0,17.4 74.5,46.6 71.2,46.2 69.4,48.5 58.7,67.4 51.6,72.9 35.1,90.6 25.9,92.0 19.3,91.9 17.5,91.3z" style="--len:243"/></svg><svg viewBox="0 0 100 100" style="--i:25"><title>Новое колпинское кладбище</title><path d="M69.5,74.0 L68.9,73.9 68.3,65.6 67.4,65.2 51.1,9.0 49.2,8.0 25.0,40.7 39.3,75.1 34.5,76.9 36.3,81.6 41.2,82.6 43.5,92.0 54.1,90.4 54.3,91.3 67.5,88.7 67.2,86.3 75.0,83.8 71.8,74.0 69.5,74.0z" style="--len:222"/></svg><svg viewBox="0 0 100 100" style="--i:26"><title>Громовское кладбище</title><path d="M60.7,16.3 L54.2,15.9 55.1,8.0 22.1,8.7 22.3,10.7 19.3,11.1 31.9,92.0 35.1,90.3 34.8,88.0 41.1,83.6 46.3,78.1 59.7,67.5 62.0,64.5 71.4,57.7 73.6,45.0 78.8,45.1 80.7,43.1 75.6,39.7 75.1,34.2 76.8,32.5 72.8,22.9 60.7,22.4 60.7,16.3z" style="--len:252"/></svg><svg viewBox="0 0 100 100" style="--i:27"><title>Сестрорецкое кладбище</title><path d="M8.6,43.3 L8.0,34.9 29.1,33.1 39.1,29.6 57.1,19.2 62.2,14.7 67.2,8.4 72.5,19.7 84.6,52.4 92.0,88.5 87.4,90.2 87.3,91.6 53.7,83.8 54.0,82.1 12.0,74.6 9.3,62.1 8.6,43.3z" style="--len:277"/></svg><svg viewBox="0 0 100 100" style="--i:28"><title>Пундоловское кладбище</title><path d="M8.7,74.8 L11.5,58.9 36.1,26.6 39.9,24.4 54.1,25.8 57.4,20.4 72.1,17.9 79.2,18.4 85.3,19.8 90.2,18.5 92.0,23.7 80.3,32.9 77.2,38.0 76.2,42.0 72.4,47.3 74.4,48.6 67.6,53.1 57.1,56.9 42.9,58.4 26.4,62.1 22.6,64.6 18.0,71.2 14.1,82.1 8.0,81.2 8.7,74.8z" style="--len:242"/></svg><svg viewBox="0 0 100 100" style="--i:29"><title>Волковское лютеранское кладбище</title><path d="M89.5,51.6 L75.7,86.4 75.1,86.1 73.4,88.4 66.1,86.1 64.1,88.4 63.2,92.0 33.3,80.8 16.1,76.5 13.7,73.9 10.5,63.7 11.4,60.5 17.9,47.1 18.4,44.2 21.0,44.8 21.7,43.8 36.0,47.7 36.4,46.5 38.3,46.9 41.2,42.0 39.5,36.8 36.2,35.5 37.4,31.9 31.6,29.8 32.0,26.4 28.0,25.5 33.0,8.8 38.9,9.8 39.3,8.0 47.2,9.8 52.7,12.6 61.8,20.2 56.8,40.2 59.8,42.8 74.3,47.6 89.5,51.6z" style="--len:302"/></svg><svg viewBox="0 0 100 100" style="--i:30"><title>Бабигонское кладбище</title><path d="M42.3,81.6 L59.6,92.0 64.4,91.2 65.2,86.5 63.5,86.1 61.6,82.5 60.0,79.4 60.2,76.9 71.0,52.5 61.9,48.2 64.9,33.1 51.2,15.5 42.8,11.2 43.1,10.2 38.1,8.0 36.3,12.1 32.7,10.3 29.0,17.3 31.4,23.7 34.1,25.2 33.8,26.6 35.2,36.1 33.3,39.4 31.4,46.3 33.3,50.1 32.5,50.5 35.4,59.6 37.2,60.5 39.7,64.4 42.3,81.6z" style="--len:219"/></svg><svg viewBox="0 0 100 100" style="--i:31"><title>Павловское кладбище</title><path d="M32.9,68.5 L35.1,64.8 35.7,55.4 27.1,43.1 26.6,37.1 22.1,29.8 27.4,31.2 29.7,30.7 32.8,31.7 36.5,29.7 36.7,27.7 60.0,24.5 60.9,20.9 63.6,19.9 62.8,16.6 65.8,15.6 65.1,9.0 71.5,8.0 72.5,20.3 75.2,28.6 76.5,29.6 77.2,36.8 75.1,40.7 77.9,50.1 72.9,63.2 64.6,80.6 62.1,81.3 51.5,92.0 27.0,80.0 33.4,69.1 32.9,68.5z" style="--len:246"/></svg><svg viewBox="0 0 100 100" style="--i:32"><title>Преображенское кладбище</title><path d="M67.4,76.7 L53.5,75.8 52.2,75.1 51.8,75.9 45.0,76.0 42.9,74.5 42.7,68.6 40.9,66.6 28.8,67.0 29.1,76.5 27.6,76.5 21.4,58.9 8.0,32.7 25.9,25.4 42.7,24.9 55.5,22.2 57.6,29.4 72.0,38.7 84.6,44.1 91.4,50.0 90.2,65.3 92.0,76.1 84.5,77.8 67.4,76.7z" style="--len:253"/></svg><svg viewBox="0 0 100 100" style="--i:33"><title>Кузьминское кладбище</title><path d="M8.0,29.3 L59.0,26.5 59.4,31.0 83.2,29.6 84.1,28.0 92.0,28.0 91.0,33.8 88.1,34.6 86.9,48.4 71.8,50.0 70.1,52.1 69.2,58.0 71.6,70.5 70.9,72.4 68.9,73.4 66.7,73.5 58.4,68.2 59.4,63.6 48.0,57.5 32.1,55.9 24.2,59.5 14.8,56.0 9.4,55.2 9.2,41.4 11.7,41.2 11.2,35.7 8.2,35.9 8.0,29.3z" style="--len:254"/></svg><svg viewBox="0 0 100 100" style="--i:34"><title>Кладбище Красная Горка</title><path d="M88.0,25.6 L86.3,44.6 88.6,52.0 87.8,54.0 84.1,57.5 67.5,62.3 58.4,68.4 54.3,73.3 45.0,87.3 42.1,89.6 36.9,90.5 22.9,90.0 14.9,92.0 12.1,91.1 11.4,89.6 13.0,76.2 16.9,60.7 28.0,25.7 41.7,21.2 40.8,15.0 41.3,8.0 88.5,10.2 88.0,25.6z" style="--len:278"/></svg><svg viewBox="0 0 100 100" style="--i:35"><title>Лесное кладбище</title><path d="M25.6,35.5 L39.1,8.0 63.7,14.1 75.2,37.5 78.0,45.0 77.6,50.5 75.6,57.2 69.6,67.8 61.0,78.7 42.7,91.9 22.0,92.0 25.6,35.5z" style="--len:229"/></svg><svg viewBox="0 0 100 100" style="--i:36"><title>Ново-Волковское кладбище</title><path d="M56.1,43.3 L54.0,57.9 55.8,70.2 54.8,73.1 51.5,76.5 44.2,77.3 41.2,78.5 38.1,81.2 37.0,84.4 36.6,89.5 37.5,92.0 62.7,87.4 61.9,82.6 63.4,75.4 62.3,49.8 59.9,41.6 56.4,8.0 43.2,12.9 43.4,24.2 46.0,28.4 53.5,36.7 56.1,43.3z" style="--len:215"/></svg><svg viewBox="0 0 100 100" style="--i:37"><title>кладбище Памяти жертв 9-го января</title><path d="M82.3,49.2 L83.1,49.0 83.3,50.0 91.0,48.5 92.0,49.8 87.3,63.4 85.9,62.7 83.9,63.8 68.7,66.7 51.7,69.5 49.3,69.1 47.1,70.3 39.7,71.6 38.5,71.0 22.8,74.1 21.7,73.7 8.0,38.8 8.5,38.1 34.0,33.2 75.5,25.9 77.6,28.4 80.1,40.7 79.2,41.7 79.2,43.2 80.2,44.6 81.3,44.8 82.3,49.2z" style="--len:226"/></svg><svg viewBox="0 0 100 100" style="--i:38"><title>Кладбище Илики</title><path d="M69.6,8.0 L53.9,9.5 33.5,42.4 29.8,49.5 32.7,54.4 31.7,59.3 42.9,76.1 44.6,82.3 48.7,89.7 56.3,92.0 60.7,69.7 57.3,68.9 58.1,65.4 57.0,65.2 58.0,60.7 61.9,61.5 65.8,43.8 62.7,42.9 70.2,9.3 69.6,8.0z" style="--len:213"/></svg><svg viewBox="0 0 100 100" style="--i:39"><title>Озерковское кладбище</title><path d="M8.0,56.5 L42.4,73.7 45.1,70.3 53.6,74.4 51.8,77.7 54.0,79.8 57.7,81.8 59.6,81.7 92.0,61.6 78.4,56.7 75.9,57.1 74.0,55.0 69.1,53.4 57.9,41.3 54.1,40.8 49.4,35.0 48.0,30.6 37.2,18.2 17.3,32.2 10.4,38.0 8.0,56.5z" style="--len:229"/></svg><svg viewBox="0 0 100 100" style="--i:40"><title>Колпинское городское кладбище</title><path d="M65.6,39.8 L51.2,9.6 23.3,8.0 19.3,8.4 16.9,10.0 13.9,17.8 12.4,29.8 12.8,36.3 15.6,40.8 15.0,41.6 18.8,44.2 40.6,79.1 43.7,77.0 46.7,76.8 48.8,78.4 50.7,77.9 53.2,85.5 60.9,83.6 62.3,92.0 87.6,85.5 65.6,39.8z" style="--len:260"/></svg><svg viewBox="0 0 100 100" style="--i:41"><title>Горское кладбище</title><path d="M8.0,44.1 L49.0,18.0 71.5,14.4 75.9,24.1 92.0,53.0 91.6,63.1 56.9,85.6 27.8,63.2 18.3,52.8 8.0,44.1z" style="--len:231"/></svg><svg viewBox="0 0 100 100" style="--i:42"><title>Зеленогорское кладбище</title><path d="M24.7,87.5 L12.5,87.6 8.0,70.6 9.1,53.6 21.0,38.8 26.3,36.9 25.9,27.1 37.0,25.4 37.3,34.9 55.9,27.5 72.8,14.3 79.9,12.4 92.0,24.1 87.5,35.8 84.8,49.9 74.8,52.8 65.9,59.3 34.9,76.4 24.7,87.5z" style="--len:266"/></svg><svg viewBox="0 0 100 100" style="--i:43"><title>Порошкинское кладбище</title><path d="M74.9,67.3 L81.9,59.4 91.2,45.2 91.8,21.9 86.3,21.9 85.0,18.6 81.9,17.6 77.8,10.4 70.3,14.3 68.5,10.8 65.3,8.8 60.9,8.0 55.1,8.5 50.3,10.6 45.0,14.2 35.9,35.6 32.3,40.2 15.4,48.2 13.2,50.3 9.8,55.6 8.2,77.4 9.0,78.8 22.5,91.4 29.4,92.0 39.3,91.5 49.3,79.5 56.1,86.4 57.4,84.0 63.7,79.4 74.9,67.3z" style="--len:278"/></svg><svg viewBox="0 0 100 100" style="--i:44"><title>Овцинское кладбище</title><path d="M42.9,83.3 L55.0,92.0 70.7,63.3 79.5,45.1 72.0,42.5 74.6,39.3 71.9,35.1 78.0,18.6 75.0,14.8 66.1,8.2 64.8,8.0 55.6,20.5 42.7,21.0 20.5,66.8 31.6,76.5 42.9,83.3z" style="--len:227"/></svg><svg viewBox="0 0 100 100" style="--i:45"><title>Введенское кладбище</title><path d="M33.1,92.0 L15.4,33.4 84.6,8.0 83.5,72.9 33.1,92.0z" style="--len:254"/></svg><svg viewBox="0 0 100 100" style="--i:46"><title>Шушарское кладбище</title><path d="M85.6,12.4 L92.0,38.6 89.9,39.3 88.8,43.5 85.8,46.0 79.9,49.1 86.5,71.4 27.0,87.6 20.9,67.4 16.5,67.6 15.6,65.2 8.1,39.3 8.2,37.4 9.2,36.2 12.2,34.0 85.6,12.4z" style="--len:268"/></svg><svg viewBox="0 0 100 100" style="--i:47"><title>Кладбище Успенское</title><path d="M8.0,67.7 L29.2,51.7 47.9,32.3 92.0,43.6 83.0,62.5 8.0,67.7z" style="--len:195"/></svg><svg viewBox="0 0 100 100" style="--i:48"><title>Комендантское кладбище</title><path d="M24.3,17.9 L44.8,8.0 75.7,72.2 34.6,92.0 31.6,85.9 52.3,76.0 24.3,17.9z" style="--len:234"/></svg><svg viewBox="0 0 100 100" style="--i:49"><title>Кладбище Рюмки</title><path d="M60.8,91.3 L67.1,92.0 70.9,77.1 80.0,61.9 85.2,63.6 88.8,51.0 78.6,48.0 78.4,46.0 73.3,44.5 75.3,36.3 83.8,10.0 61.6,8.0 58.4,10.7 45.5,33.2 43.3,42.5 40.0,52.0 31.3,59.7 18.9,73.2 11.2,75.6 13.1,80.1 13.1,88.6 60.8,91.3z" style="--len:283"/></svg><svg viewBox="0 0 100 100" style="--i:50"><title>Кладбище Сертолово</title><path d="M11.9,45.1 L8.6,40.6 17.0,34.5 19.1,31.8 29.6,25.9 32.7,28.2 67.3,8.0 71.3,18.5 72.4,28.6 64.0,31.6 68.7,49.0 76.5,48.1 85.4,44.5 89.9,44.2 91.4,47.9 90.7,69.3 75.6,71.6 44.0,92.0 11.9,45.1z" style="--len:281"/></svg><svg viewBox="0 0 100 100" style="--i:51"><title>Кладбище Московская Славянка</title><path d="M22.8,78.4 L21.2,76.3 29.5,68.2 19.6,58.8 22.5,56.1 23.9,56.3 49.9,38.6 50.7,29.7 48.9,17.4 49.7,15.0 57.1,12.0 58.8,13.3 59.9,12.5 58.5,9.3 69.1,8.0 67.9,11.3 68.4,17.2 78.2,35.4 80.4,41.2 79.9,46.4 76.6,56.5 74.9,67.4 73.7,69.7 72.1,71.3 70.0,71.4 66.9,70.4 59.7,71.1 53.7,72.4 50.3,74.5 49.7,76.6 51.0,82.0 45.5,84.7 38.1,92.0 35.9,89.3 35.2,89.8 22.8,78.4z" style="--len:250"/></svg><svg viewBox="0 0 100 100" style="--i:52"><title>Иоанновское кладбище</title><path d="M30.9,31.5 L47.9,23.9 52.3,34.4 63.6,30.5 64.9,31.6 80.3,27.4 89.9,23.9 91.9,38.2 92.0,49.0 86.6,50.8 71.0,53.9 55.9,55.2 29.0,67.8 30.2,70.0 30.3,73.6 26.1,76.2 20.6,71.6 17.0,65.3 19.9,63.1 8.0,42.2 15.3,38.8 11.8,31.3 27.1,23.8 30.9,31.5z" style="--len:257"/></svg><svg viewBox="0 0 100 100" style="--i:53"><title>Кладбище Остров Декабристов</title><path d="M26.4,77.6 L74.5,47.8 92.0,39.7 82.6,29.4 75.5,20.2 61.1,30.0 54.6,33.1 53.5,32.0 32.6,50.0 15.3,50.3 11.6,52.7 12.2,54.5 11.7,56.1 8.0,59.3 13.4,79.8 18.2,79.6 26.4,77.6z" style="--len:220"/></svg><svg viewBox="0 0 100 100" style="--i:54"><title>Петропавловское кладбище</title><path d="M26.2,88.9 L8.0,30.1 72.7,10.3 92.0,75.1 75.5,81.2 73.2,86.2 65.4,87.5 60.5,89.7 56.9,77.4 26.2,88.9z" style="--len:279"/></svg><svg viewBox="0 0 100 100" style="--i:55"><title>Стрельнинское кладбище</title><path d="M8.0,53.3 L76.1,71.9 81.6,49.7 89.2,51.9 92.0,38.9 89.4,35.1 81.7,33.4 79.5,33.8 78.1,38.6 33.2,28.1 31.3,36.8 12.6,32.9 8.0,53.3z" style="--len:229"/></svg><svg viewBox="0 0 100 100" style="--i:56"><title>Лахтинское кладбище</title><path d="M32.1,8.0 L28.1,86.8 32.1,88.9 33.8,88.3 65.9,92.0 71.9,10.6 32.1,8.0z" style="--len:239"/></svg><svg viewBox="0 0 100 100" style="--i:57"><title>Кладбище Красная Горка 2</title><path d="M8.0,30.7 L28.9,27.2 28.6,39.4 58.3,43.5 60.2,34.8 67.3,34.2 73.6,36.4 75.3,50.2 81.1,52.5 92.0,66.7 76.9,72.8 59.1,72.4 35.0,66.1 38.1,53.6 34.3,46.0 26.6,47.1 23.9,61.0 13.6,58.0 8.0,30.7z" style="--len:265"/></svg><svg viewBox="0 0 100 100" style="--i:58"><title>Казанское кладбище (Рыбацкое)</title><path d="M63.1,30.8 L92.0,50.5 67.0,86.7 8.0,49.7 33.7,13.3 63.1,30.8z" style="--len:227"/></svg><svg viewBox="0 0 100 100" style="--i:59"><title>Токсовское кладбище</title><path d="M13.3,63.9 L13.4,66.2 8.0,69.1 11.5,79.7 34.8,81.7 66.8,72.8 64.0,60.6 76.7,54.2 84.2,52.1 92.0,51.5 87.5,32.2 78.4,35.0 76.4,33.9 75.5,32.0 75.2,28.2 59.2,26.5 59.1,18.4 36.4,18.3 37.6,31.2 31.1,36.3 26.0,39.1 14.0,41.9 11.7,43.9 10.2,50.1 12.4,57.2 13.3,63.9z" style="--len:266"/></svg><svg viewBox="0 0 100 100" style="--i:60"><title>Левашовское мемориальное кладбище</title><path d="M9.1,53.2 L8.0,76.3 14.0,84.3 19.5,85.5 39.8,87.8 46.6,86.8 51.9,84.1 60.3,73.6 92.0,48.1 75.5,37.9 14.2,12.2 9.0,23.4 8.1,31.6 9.1,53.2z" style="--len:254"/></svg><svg viewBox="0 0 100 100" style="--i:61"><title>Кладбище Ивановское</title><path d="M44.0,76.1 L8.0,40.9 60.3,23.9 92.0,54.9 44.0,76.1z" style="--len:202"/></svg><svg viewBox="0 0 100 100" style="--i:62"><title>Покровское кладбище</title><path d="M80.5,92.0 L78.1,76.2 77.8,66.4 75.6,53.8 62.8,29.9 59.7,8.0 53.4,8.4 47.6,11.3 47.2,14.9 39.1,21.6 36.0,18.5 30.3,14.9 19.6,30.4 25.8,45.6 28.8,47.8 21.9,60.2 22.5,60.7 21.3,62.3 20.9,61.9 19.5,64.3 37.8,72.9 69.1,84.8 75.5,91.9 80.5,92.0z" style="--len:253"/></svg><svg viewBox="0 0 100 100" style="--i:63"><title>Старое кладбище деревни Смольная</title><path d="M74.3,15.2 L92.0,56.2 25.7,84.8 8.0,43.9 74.3,15.2z" style="--len:234"/></svg><svg viewBox="0 0 100 100" style="--i:64"><title>Рябовское кладбище</title><path d="M14.1,73.7 L32.5,8.0 80.9,13.0 79.8,32.6 85.9,34.2 84.0,57.8 77.5,78.8 35.8,92.0 14.1,73.7z" style="--len:261"/></svg></div>
-      <p class="caption">Каждая линия — настоящая граница участка, шестьдесят пять штук. Собраны из OpenStreetMap и сшиты нами: в исходнике они лежали обрывками, Смоленское было разбито на двенадцать кусков. Тёмным — шесть кладбищ с самым высоким спросом.</p>
-    </div>
-  </div>
-</header>
-
-<hr class="rule">
-
-<!-- ───────────────────────────────────────────── ниша -->
-<section class="wrap">
-  <p class="eyebrow">Как выбирали нишу <span class="how">233 гипотезы через Wordstat API, 59 ниш замерено в выдаче</span></p>
-  <div class="narrow">
-    <h2>Сначала отсеяли всё остальное</h2>
-    <p class="lead" style="margin-top:var(--s3)">Ниша не выбрана по вкусу. Прогнали 233 гипотезы через частотность Яндекса и замерили, кто стоит в выдаче — 413 запросов, 4 228 документов топ-10.<span class="tag">факт</span></p>
-    <p>Закономерность держится на всех волнах: <strong>где деньги — там бетон, где свободно — там копейки</strong>. ОСАГО — 73&nbsp;% сильных доменов в топ-3, налоговый вычет — 73&nbsp;%, кузовной ремонт — 61&nbsp;%. И наоборот: ремонт кофемашин — 0&nbsp;%, вход свободен, но зарабатывать там нечего.</p>
-    <p>Из 233 гипотез это правило нарушили четыре. После пересчёта осталась одна.</p>
-  </div>
-
-  <div class="sift">
-    <div class="sift-row">
-      <span><b>233</b> <span class="what">гипотезы прогнаны через частотность</span></span>
-      <span class="what">волны: быт, госреестры, справочники, B2B, высокий чек</span>
-      <span class="sift-bar"><i style="width:100%"></i></span>
-    </div>
-    <div class="sift-row">
-      <span><b>59</b> <span class="what">ниш замерено в живой выдаче</span></span>
-      <span class="what">кто реально стоит в топ-10</span>
-      <span class="sift-bar"><i style="width:25%"></i></span>
-    </div>
-    <div class="sift-row">
-      <span><b>4</b> <span class="what">ниши нарушили правило</span></span>
-      <span class="what">объём есть, выдача свободна</span>
-      <span class="sift-bar"><i style="width:8%"></i></span>
-    </div>
-    <div class="sift-row win">
-      <span><b>1</b> <span class="what">прошла все пять условий</span></span>
-      <span class="what">памятники и уход за захоронениями</span>
-      <span class="sift-bar"><i style="width:3%"></i></span>
+      <div class="contours" aria-hidden="true"><svg class="lead-shape" viewBox="0 0 100 100" style="--i:0"><title>Смоленское кладбище</title><path d="M72.7,29.4 L77.4,26.9 76.2,23.5 84.9,20.0 83.9,17.7 79.0,15.8 72.2,9.9 67.7,9.7 59.1,12.9 36.3,27.3 30.4,29.4 8.5,44.0 8.0,45.1 8.7,46.3 34.5,88.0 40.1,85.8 41.5,86.1 44.6,90.6 92.0,62.9 72.7,29.4z" style="--len:266"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:1"><title>Богословское кладбище</title><path d="M8.0,60.6 L15.7,31.9 15.4,29.3 14.0,27.5 13.8,24.3 48.6,26.7 92.0,37.0 78.2,68.8 44.9,58.1 32.9,75.7 8.0,60.6z" style="--len:237"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:2"><title>Южное кладбище</title><path d="M14.5,46.0 L19.3,50.4 25.6,45.3 28.5,48.1 33.7,42.1 40.2,28.3 45.5,14.6 46.9,8.0 61.6,18.7 53.1,29.2 69.0,39.3 90.3,56.5 65.5,92.0 48.6,79.8 51.0,76.3 49.9,75.5 48.4,77.5 47.0,76.5 46.3,77.5 40.0,74.1 43.0,69.5 38.4,66.3 35.1,71.2 9.7,53.2 14.5,46.0z" style="--len:280"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:3"><title>Северное кладбище</title><path d="M12.5,57.4 L8.0,48.0 8.4,44.7 10.3,41.9 8.7,39.4 12.5,33.3 12.1,31.5 20.8,26.2 34.9,23.3 39.3,21.4 40.1,22.0 45.2,21.1 62.4,16.5 64.5,17.2 69.1,17.0 72.3,24.7 73.4,24.5 74.4,25.9 73.0,26.8 70.9,31.4 72.7,32.7 74.2,30.8 75.2,31.4 75.1,33.8 78.5,37.4 77.9,38.1 82.4,48.7 81.0,49.4 78.5,52.8 79.2,54.0 79.0,55.1 80.4,57.1 85.6,55.1 92.0,70.5 60.4,83.5 33.1,76.6 29.0,70.1 20.9,73.5 17.6,67.3 24.0,64.4 22.9,61.8 24.8,61.0 21.6,53.2 15.4,56.0 15.8,56.9 14.7,57.4 14.3,56.6 12.5,57.4z" style="--len:284"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:4"><title>Серафимовское кладбище</title><path d="M49.1,8.1 L56.4,10.0 59.4,35.2 61.7,36.9 66.6,37.2 67.8,41.8 70.0,41.0 70.4,42.1 72.0,41.7 80.9,70.3 77.6,88.1 72.5,87.8 72.2,92.0 53.2,88.6 53.4,67.2 19.7,67.1 19.1,56.0 42.4,49.5 39.2,8.3 49.1,8.1z" style="--len:269"/></svg><svg class="lead-shape" viewBox="0 0 100 100" style="--i:5"><title>Пискарёвское мемориальное кладбище</title><path d="M35.0,11.5 L71.1,30.3 70.6,31.3 92.0,43.4 70.6,84.0 71.6,84.6 70.5,86.6 69.2,86.5 68.2,88.5 47.3,85.5 47.6,84.9 45.0,83.7 44.7,84.3 38.2,80.5 36.6,84.0 15.9,80.6 13.7,78.6 15.3,72.5 22.3,62.0 8.4,52.6 8.1,50.4 30.2,20.6 35.0,11.5z" style="--len:265"/></svg><svg viewBox="0 0 100 100" style="--i:6"><title>Новодевичье кладбище</title><path d="M19.7,56.3 L19.4,50.9 16.7,51.0 16.5,46.0 17.8,45.9 17.6,42.1 16.2,42.2 15.8,24.8 16.7,24.7 16.2,8.7 40.6,8.0 48.5,15.5 48.7,20.6 67.7,44.5 80.7,34.4 84.2,39.2 83.1,46.0 77.2,58.5 52.8,79.5 41.8,85.5 41.0,84.9 31.4,92.0 30.5,91.2 31.5,76.1 21.0,76.4 19.7,56.3z" style="--len:273"/></svg><svg viewBox="0 0 100 100" style="--i:7"><title>Волковское кладбище</title><path d="M36.8,92.0 L18.0,82.8 31.2,53.4 32.3,52.9 33.6,53.7 34.9,51.4 44.9,54.9 47.1,49.9 40.4,47.3 41.4,44.9 40.9,44.7 50.7,21.4 51.8,21.6 52.9,20.7 53.8,18.5 53.1,16.5 57.1,8.5 58.5,8.0 82.0,19.0 81.7,23.4 77.5,28.3 75.2,36.0 75.2,38.0 79.7,50.8 79.9,54.0 78.7,56.3 75.3,57.6 68.6,55.6 64.4,57.2 63.0,60.1 60.9,68.4 59.9,69.1 60.2,69.7 58.3,72.7 54.3,76.3 49.0,78.3 45.0,81.5 42.3,83.9 36.8,92.0z" style="--len:256"/></svg><svg viewBox="0 0 100 100" style="--i:8"><title>Большеохтинское кладбище</title><path d="M88.6,52.5 L91.6,16.3 80.0,16.7 80.1,20.8 67.1,23.1 66.4,19.7 53.1,22.9 53.7,25.5 46.3,27.3 46.1,26.5 40.2,25.9 11.1,33.1 8.3,61.3 10.8,61.5 10.5,66.3 9.0,66.1 8.2,71.3 8.0,76.5 8.8,80.7 9.4,81.6 30.1,83.7 72.5,62.5 71.0,59.8 72.8,56.9 77.2,53.2 88.6,52.5z" style="--len:274"/></svg><svg viewBox="0 0 100 100" style="--i:9"><title>Ковалёвское кладбище</title><path d="M72.7,72.7 L92.0,51.0 67.2,20.4 66.2,20.9 61.2,14.9 51.9,15.3 40.3,24.1 31.6,29.2 27.1,32.8 27.3,34.4 18.0,42.1 8.0,52.3 8.0,56.4 11.4,59.2 14.6,60.2 16.6,63.1 21.6,64.7 27.5,65.4 29.4,67.1 28.2,73.5 46.6,75.6 47.1,77.6 49.8,78.4 60.1,85.4 65.3,80.2 60.3,76.4 61.8,74.4 63.0,75.2 66.5,75.2 70.0,70.2 72.7,72.7z" style="--len:247"/></svg><svg viewBox="0 0 100 100" style="--i:10"><title>Красненькое кладбище</title><path d="M92.0,36.8 L81.2,73.3 77.4,74.8 74.1,75.1 43.9,58.6 19.9,44.3 12.9,44.2 11.8,40.5 8.0,37.6 14.8,24.9 63.3,26.1 77.6,27.2 82.5,29.8 92.0,36.8z" style="--len:218"/></svg><svg viewBox="0 0 100 100" style="--i:11"><title>Казанское кладбище (Пушкин)</title><path d="M34.9,8.0 L58.7,9.4 60.2,10.6 69.3,13.8 79.5,18.8 76.4,25.8 79.9,27.2 81.7,19.4 90.7,21.6 83.6,43.0 85.7,44.1 82.3,50.5 70.4,77.7 68.7,81.2 68.0,80.9 62.8,92.0 30.4,74.9 29.7,71.7 32.5,40.7 9.3,39.3 13.3,28.6 33.3,29.7 34.9,8.0z" style="--len:302"/></svg><svg viewBox="0 0 100 100" style="--i:12"><title>Никольское кладбище</title><path d="M29.3,42.2 L44.0,78.1 45.7,77.3 48.4,80.4 54.6,92.0 81.9,80.6 72.1,51.9 68.1,43.6 53.8,26.7 33.1,8.0 18.1,11.3 18.8,13.1 18.1,13.4 29.3,42.2z" style="--len:226"/></svg><svg viewBox="0 0 100 100" style="--i:13"><title>Белоостровское кладбище</title><path d="M81.2,64.4 L92.0,38.2 8.0,35.6 81.2,64.4z" style="--len:191"/></svg><svg viewBox="0 0 100 100" style="--i:14"><title>Смоленское лютеранское кладбище</title><path d="M17.2,25.1 L16.3,12.8 17.0,12.7 17.0,11.4 22.4,10.7 24.6,9.0 55.4,8.0 60.1,16.8 63.1,16.5 66.5,22.8 72.8,38.8 72.7,40.5 82.7,59.3 90.8,82.0 84.1,85.1 83.1,81.8 72.4,85.6 73.3,88.3 60.8,92.0 45.4,46.1 42.1,44.3 9.2,36.1 9.5,32.9 13.5,30.7 17.1,27.5 17.9,26.6 17.2,25.1z" style="--len:277"/></svg><svg viewBox="0 0 100 100" style="--i:15"><title>Комаровское кладбище</title><path d="M56.8,92.0 L25.3,80.9 43.6,8.0 74.7,14.0 62.2,75.4 56.8,92.0z" style="--len:220"/></svg><svg viewBox="0 0 100 100" style="--i:16"><title>Тихвинское кладбище</title><path d="M35.7,12.6 L25.1,32.6 26.8,35.1 24.8,38.0 22.6,38.3 17.4,48.6 10.9,64.4 8.9,71.3 8.0,77.4 8.9,84.0 14.5,89.6 33.1,83.3 41.8,79.2 92.0,44.7 75.4,13.2 72.8,14.2 70.3,13.6 65.4,10.4 59.8,12.9 52.7,14.7 43.1,14.7 35.7,12.6z" style="--len:256"/></svg><svg viewBox="0 0 100 100" style="--i:17"><title>Киновиевское кладбище</title><path d="M30.6,14.6 L35.1,11.6 40.9,9.4 47.5,8.7 52.8,9.3 81.5,25.0 92.0,33.6 53.6,74.3 51.0,72.1 43.1,80.6 42.5,82.5 35.2,91.3 31.9,88.6 36.0,84.1 31.9,80.2 32.0,78.8 36.5,73.7 30.4,68.7 29.2,69.9 30.8,71.2 30.6,72.0 22.6,80.0 18.7,76.4 33.8,59.6 8.0,39.4 23.9,22.6 23.3,21.9 30.6,14.6z" style="--len:297"/></svg><svg viewBox="0 0 100 100" style="--i:18"><title>Лазаревское кладбище</title><path d="M71.1,33.4 L86.3,67.6 63.3,78.6 38.7,92.0 19.0,55.3 20.5,50.7 19.5,47.4 13.7,43.6 15.8,39.7 17.2,34.7 17.1,24.2 59.8,8.0 71.1,33.4z" style="--len:241"/></svg><svg viewBox="0 0 100 100" style="--i:19"><title>Еврейское кладбище</title><path d="M44.2,90.2 L60.6,41.0 67.0,43.0 73.6,24.4 69.4,21.7 67.5,25.5 61.0,23.2 63.6,18.6 45.1,8.0 27.1,60.1 26.4,65.2 27.6,68.9 40.3,89.5 42.3,92.0 44.2,90.2z" style="--len:215"/></svg><svg viewBox="0 0 100 100" style="--i:20"><title>Шуваловское кладбище</title><path d="M24.3,92.0 L22.6,82.8 23.2,72.2 22.3,65.0 22.5,60.5 41.7,29.9 46.4,18.4 52.7,10.7 62.1,8.0 65.1,13.4 69.5,16.5 71.6,15.1 76.4,27.5 77.3,27.5 77.7,38.6 75.3,43.5 77.1,48.6 69.0,54.8 59.8,70.2 24.3,92.0z" style="--len:220"/></svg><svg viewBox="0 0 100 100" style="--i:21"><title>Александровское кладбище</title><path d="M22.4,36.7 L30.0,56.3 30.9,55.9 31.1,56.6 24.5,58.4 8.0,65.0 10.4,70.9 10.8,73.8 32.0,74.4 44.6,76.3 57.0,79.1 79.3,85.9 83.9,75.9 89.7,69.4 92.0,65.3 87.6,60.3 83.5,58.8 78.7,49.2 85.4,36.8 89.8,35.1 90.1,34.0 91.7,33.3 89.2,26.1 82.4,14.1 73.7,16.6 54.9,24.0 39.4,29.0 33.1,29.9 30.8,31.4 30.2,32.7 23.9,35.2 22.4,36.7z" style="--len:281"/></svg><svg viewBox="0 0 100 100" style="--i:22"><title>Пороховское кладбище</title><path d="M35.2,15.4 L59.1,16.5 86.0,21.3 92.0,19.4 89.7,35.5 79.1,74.5 74.9,76.3 58.7,76.6 48.8,77.7 34.8,83.4 27.4,84.6 10.9,80.3 8.9,78.4 8.0,74.9 12.5,57.3 33.9,18.9 35.2,15.4z" style="--len:257"/></svg><svg viewBox="0 0 100 100" style="--i:23"><title>Малоохтинское кладбище</title><path d="M19.4,23.2 L25.9,19.5 52.1,8.0 59.7,13.6 85.6,62.2 36.4,92.0 17.0,57.3 19.9,55.8 17.0,50.3 23.3,47.1 21.2,43.1 25.7,40.5 23.5,36.3 20.0,38.3 19.7,37.5 18.2,38.3 14.4,31.9 19.4,23.2z" style="--len:253"/></svg><svg viewBox="0 0 100 100" style="--i:24"><title>Кузьмоловское кладбище</title><path d="M17.5,91.3 L15.3,91.5 13.1,90.8 14.0,87.6 15.7,88.3 34.1,58.6 33.4,54.6 75.3,10.3 77.4,11.8 78.7,10.1 81.1,11.2 83.1,8.0 86.9,10.3 86.9,12.1 84.0,17.4 74.5,46.6 71.2,46.2 69.4,48.5 58.7,67.4 51.6,72.9 35.1,90.6 25.9,92.0 19.3,91.9 17.5,91.3z" style="--len:243"/></svg><svg viewBox="0 0 100 100" style="--i:25"><title>Новое колпинское кладбище</title><path d="M69.5,74.0 L68.9,73.9 68.3,65.6 67.4,65.2 51.1,9.0 49.2,8.0 25.0,40.7 39.3,75.1 34.5,76.9 36.3,81.6 41.2,82.6 43.5,92.0 54.1,90.4 54.3,91.3 67.5,88.7 67.2,86.3 75.0,83.8 71.8,74.0 69.5,74.0z" style="--len:222"/></svg><svg viewBox="0 0 100 100" style="--i:26"><title>Громовское кладбище</title><path d="M60.7,16.3 L54.2,15.9 55.1,8.0 22.1,8.7 22.3,10.7 19.3,11.1 31.9,92.0 35.1,90.3 34.8,88.0 41.1,83.6 46.3,78.1 59.7,67.5 62.0,64.5 71.4,57.7 73.6,45.0 78.8,45.1 80.7,43.1 75.6,39.7 75.1,34.2 76.8,32.5 72.8,22.9 60.7,22.4 60.7,16.3z" style="--len:252"/></svg><svg viewBox="0 0 100 100" style="--i:27"><title>Сестрорецкое кладбище</title><path d="M8.6,43.3 L8.0,34.9 29.1,33.1 39.1,29.6 57.1,19.2 62.2,14.7 67.2,8.4 72.5,19.7 84.6,52.4 92.0,88.5 87.4,90.2 87.3,91.6 53.7,83.8 54.0,82.1 12.0,74.6 9.3,62.1 8.6,43.3z" style="--len:277"/></svg><svg viewBox="0 0 100 100" style="--i:28"><title>Пундоловское кладбище</title><path d="M8.7,74.8 L11.5,58.9 36.1,26.6 39.9,24.4 54.1,25.8 57.4,20.4 72.1,17.9 79.2,18.4 85.3,19.8 90.2,18.5 92.0,23.7 80.3,32.9 77.2,38.0 76.2,42.0 72.4,47.3 74.4,48.6 67.6,53.1 57.1,56.9 42.9,58.4 26.4,62.1 22.6,64.6 18.0,71.2 14.1,82.1 8.0,81.2 8.7,74.8z" style="--len:242"/></svg><svg viewBox="0 0 100 100" style="--i:29"><title>Волковское лютеранское кладбище</title><path d="M89.5,51.6 L75.7,86.4 75.1,86.1 73.4,88.4 66.1,86.1 64.1,88.4 63.2,92.0 33.3,80.8 16.1,76.5 13.7,73.9 10.5,63.7 11.4,60.5 17.9,47.1 18.4,44.2 21.0,44.8 21.7,43.8 36.0,47.7 36.4,46.5 38.3,46.9 41.2,42.0 39.5,36.8 36.2,35.5 37.4,31.9 31.6,29.8 32.0,26.4 28.0,25.5 33.0,8.8 38.9,9.8 39.3,8.0 47.2,9.8 52.7,12.6 61.8,20.2 56.8,40.2 59.8,42.8 74.3,47.6 89.5,51.6z" style="--len:302"/></svg><svg viewBox="0 0 100 100" style="--i:30"><title>Бабигонское кладбище</title><path d="M42.3,81.6 L59.6,92.0 64.4,91.2 65.2,86.5 63.5,86.1 61.6,82.5 60.0,79.4 60.2,76.9 71.0,52.5 61.9,48.2 64.9,33.1 51.2,15.5 42.8,11.2 43.1,10.2 38.1,8.0 36.3,12.1 32.7,10.3 29.0,17.3 31.4,23.7 34.1,25.2 33.8,26.6 35.2,36.1 33.3,39.4 31.4,46.3 33.3,50.1 32.5,50.5 35.4,59.6 37.2,60.5 39.7,64.4 42.3,81.6z" style="--len:219"/></svg><svg viewBox="0 0 100 100" style="--i:31"><title>Павловское кладбище</title><path d="M32.9,68.5 L35.1,64.8 35.7,55.4 27.1,43.1 26.6,37.1 22.1,29.8 27.4,31.2 29.7,30.7 32.8,31.7 36.5,29.7 36.7,27.7 60.0,24.5 60.9,20.9 63.6,19.9 62.8,16.6 65.8,15.6 65.1,9.0 71.5,8.0 72.5,20.3 75.2,28.6 76.5,29.6 77.2,36.8 75.1,40.7 77.9,50.1 72.9,63.2 64.6,80.6 62.1,81.3 51.5,92.0 27.0,80.0 33.4,69.1 32.9,68.5z" style="--len:246"/></svg><svg viewBox="0 0 100 100" style="--i:32"><title>Преображенское кладбище</title><path d="M67.4,76.7 L53.5,75.8 52.2,75.1 51.8,75.9 45.0,76.0 42.9,74.5 42.7,68.6 40.9,66.6 28.8,67.0 29.1,76.5 27.6,76.5 21.4,58.9 8.0,32.7 25.9,25.4 42.7,24.9 55.5,22.2 57.6,29.4 72.0,38.7 84.6,44.1 91.4,50.0 90.2,65.3 92.0,76.1 84.5,77.8 67.4,76.7z" style="--len:253"/></svg><svg viewBox="0 0 100 100" style="--i:33"><title>Кузьминское кладбище</title><path d="M8.0,29.3 L59.0,26.5 59.4,31.0 83.2,29.6 84.1,28.0 92.0,28.0 91.0,33.8 88.1,34.6 86.9,48.4 71.8,50.0 70.1,52.1 69.2,58.0 71.6,70.5 70.9,72.4 68.9,73.4 66.7,73.5 58.4,68.2 59.4,63.6 48.0,57.5 32.1,55.9 24.2,59.5 14.8,56.0 9.4,55.2 9.2,41.4 11.7,41.2 11.2,35.7 8.2,35.9 8.0,29.3z" style="--len:254"/></svg><svg viewBox="0 0 100 100" style="--i:34"><title>Кладбище Красная Горка</title><path d="M88.0,25.6 L86.3,44.6 88.6,52.0 87.8,54.0 84.1,57.5 67.5,62.3 58.4,68.4 54.3,73.3 45.0,87.3 42.1,89.6 36.9,90.5 22.9,90.0 14.9,92.0 12.1,91.1 11.4,89.6 13.0,76.2 16.9,60.7 28.0,25.7 41.7,21.2 40.8,15.0 41.3,8.0 88.5,10.2 88.0,25.6z" style="--len:278"/></svg><svg viewBox="0 0 100 100" style="--i:35"><title>Лесное кладбище</title><path d="M25.6,35.5 L39.1,8.0 63.7,14.1 75.2,37.5 78.0,45.0 77.6,50.5 75.6,57.2 69.6,67.8 61.0,78.7 42.7,91.9 22.0,92.0 25.6,35.5z" style="--len:229"/></svg><svg viewBox="0 0 100 100" style="--i:36"><title>Ново-Волковское кладбище</title><path d="M56.1,43.3 L54.0,57.9 55.8,70.2 54.8,73.1 51.5,76.5 44.2,77.3 41.2,78.5 38.1,81.2 37.0,84.4 36.6,89.5 37.5,92.0 62.7,87.4 61.9,82.6 63.4,75.4 62.3,49.8 59.9,41.6 56.4,8.0 43.2,12.9 43.4,24.2 46.0,28.4 53.5,36.7 56.1,43.3z" style="--len:215"/></svg><svg viewBox="0 0 100 100" style="--i:37"><title>кладбище Памяти жертв 9-го января</title><path d="M82.3,49.2 L83.1,49.0 83.3,50.0 91.0,48.5 92.0,49.8 87.3,63.4 85.9,62.7 83.9,63.8 68.7,66.7 51.7,69.5 49.3,69.1 47.1,70.3 39.7,71.6 38.5,71.0 22.8,74.1 21.7,73.7 8.0,38.8 8.5,38.1 34.0,33.2 75.5,25.9 77.6,28.4 80.1,40.7 79.2,41.7 79.2,43.2 80.2,44.6 81.3,44.8 82.3,49.2z" style="--len:226"/></svg><svg viewBox="0 0 100 100" style="--i:38"><title>Кладбище Илики</title><path d="M69.6,8.0 L53.9,9.5 33.5,42.4 29.8,49.5 32.7,54.4 31.7,59.3 42.9,76.1 44.6,82.3 48.7,89.7 56.3,92.0 60.7,69.7 57.3,68.9 58.1,65.4 57.0,65.2 58.0,60.7 61.9,61.5 65.8,43.8 62.7,42.9 70.2,9.3 69.6,8.0z" style="--len:213"/></svg><svg viewBox="0 0 100 100" style="--i:39"><title>Озерковское кладбище</title><path d="M8.0,56.5 L42.4,73.7 45.1,70.3 53.6,74.4 51.8,77.7 54.0,79.8 57.7,81.8 59.6,81.7 92.0,61.6 78.4,56.7 75.9,57.1 74.0,55.0 69.1,53.4 57.9,41.3 54.1,40.8 49.4,35.0 48.0,30.6 37.2,18.2 17.3,32.2 10.4,38.0 8.0,56.5z" style="--len:229"/></svg><svg viewBox="0 0 100 100" style="--i:40"><title>Колпинское городское кладбище</title><path d="M65.6,39.8 L51.2,9.6 23.3,8.0 19.3,8.4 16.9,10.0 13.9,17.8 12.4,29.8 12.8,36.3 15.6,40.8 15.0,41.6 18.8,44.2 40.6,79.1 43.7,77.0 46.7,76.8 48.8,78.4 50.7,77.9 53.2,85.5 60.9,83.6 62.3,92.0 87.6,85.5 65.6,39.8z" style="--len:260"/></svg><svg viewBox="0 0 100 100" style="--i:41"><title>Горское кладбище</title><path d="M8.0,44.1 L49.0,18.0 71.5,14.4 75.9,24.1 92.0,53.0 91.6,63.1 56.9,85.6 27.8,63.2 18.3,52.8 8.0,44.1z" style="--len:231"/></svg><svg viewBox="0 0 100 100" style="--i:42"><title>Зеленогорское кладбище</title><path d="M24.7,87.5 L12.5,87.6 8.0,70.6 9.1,53.6 21.0,38.8 26.3,36.9 25.9,27.1 37.0,25.4 37.3,34.9 55.9,27.5 72.8,14.3 79.9,12.4 92.0,24.1 87.5,35.8 84.8,49.9 74.8,52.8 65.9,59.3 34.9,76.4 24.7,87.5z" style="--len:266"/></svg><svg viewBox="0 0 100 100" style="--i:43"><title>Порошкинское кладбище</title><path d="M74.9,67.3 L81.9,59.4 91.2,45.2 91.8,21.9 86.3,21.9 85.0,18.6 81.9,17.6 77.8,10.4 70.3,14.3 68.5,10.8 65.3,8.8 60.9,8.0 55.1,8.5 50.3,10.6 45.0,14.2 35.9,35.6 32.3,40.2 15.4,48.2 13.2,50.3 9.8,55.6 8.2,77.4 9.0,78.8 22.5,91.4 29.4,92.0 39.3,91.5 49.3,79.5 56.1,86.4 57.4,84.0 63.7,79.4 74.9,67.3z" style="--len:278"/></svg><svg viewBox="0 0 100 100" style="--i:44"><title>Овцинское кладбище</title><path d="M42.9,83.3 L55.0,92.0 70.7,63.3 79.5,45.1 72.0,42.5 74.6,39.3 71.9,35.1 78.0,18.6 75.0,14.8 66.1,8.2 64.8,8.0 55.6,20.5 42.7,21.0 20.5,66.8 31.6,76.5 42.9,83.3z" style="--len:227"/></svg><svg viewBox="0 0 100 100" style="--i:45"><title>Введенское кладбище</title><path d="M33.1,92.0 L15.4,33.4 84.6,8.0 83.5,72.9 33.1,92.0z" style="--len:254"/></svg><svg viewBox="0 0 100 100" style="--i:46"><title>Шушарское кладбище</title><path d="M85.6,12.4 L92.0,38.6 89.9,39.3 88.8,43.5 85.8,46.0 79.9,49.1 86.5,71.4 27.0,87.6 20.9,67.4 16.5,67.6 15.6,65.2 8.1,39.3 8.2,37.4 9.2,36.2 12.2,34.0 85.6,12.4z" style="--len:268"/></svg><svg viewBox="0 0 100 100" style="--i:47"><title>Кладбище Успенское</title><path d="M8.0,67.7 L29.2,51.7 47.9,32.3 92.0,43.6 83.0,62.5 8.0,67.7z" style="--len:195"/></svg><svg viewBox="0 0 100 100" style="--i:48"><title>Комендантское кладбище</title><path d="M24.3,17.9 L44.8,8.0 75.7,72.2 34.6,92.0 31.6,85.9 52.3,76.0 24.3,17.9z" style="--len:234"/></svg><svg viewBox="0 0 100 100" style="--i:49"><title>Кладбище Рюмки</title><path d="M60.8,91.3 L67.1,92.0 70.9,77.1 80.0,61.9 85.2,63.6 88.8,51.0 78.6,48.0 78.4,46.0 73.3,44.5 75.3,36.3 83.8,10.0 61.6,8.0 58.4,10.7 45.5,33.2 43.3,42.5 40.0,52.0 31.3,59.7 18.9,73.2 11.2,75.6 13.1,80.1 13.1,88.6 60.8,91.3z" style="--len:283"/></svg><svg viewBox="0 0 100 100" style="--i:50"><title>Кладбище Сертолово</title><path d="M11.9,45.1 L8.6,40.6 17.0,34.5 19.1,31.8 29.6,25.9 32.7,28.2 67.3,8.0 71.3,18.5 72.4,28.6 64.0,31.6 68.7,49.0 76.5,48.1 85.4,44.5 89.9,44.2 91.4,47.9 90.7,69.3 75.6,71.6 44.0,92.0 11.9,45.1z" style="--len:281"/></svg><svg viewBox="0 0 100 100" style="--i:51"><title>Кладбище Московская Славянка</title><path d="M22.8,78.4 L21.2,76.3 29.5,68.2 19.6,58.8 22.5,56.1 23.9,56.3 49.9,38.6 50.7,29.7 48.9,17.4 49.7,15.0 57.1,12.0 58.8,13.3 59.9,12.5 58.5,9.3 69.1,8.0 67.9,11.3 68.4,17.2 78.2,35.4 80.4,41.2 79.9,46.4 76.6,56.5 74.9,67.4 73.7,69.7 72.1,71.3 70.0,71.4 66.9,70.4 59.7,71.1 53.7,72.4 50.3,74.5 49.7,76.6 51.0,82.0 45.5,84.7 38.1,92.0 35.9,89.3 35.2,89.8 22.8,78.4z" style="--len:250"/></svg><svg viewBox="0 0 100 100" style="--i:52"><title>Иоанновское кладбище</title><path d="M30.9,31.5 L47.9,23.9 52.3,34.4 63.6,30.5 64.9,31.6 80.3,27.4 89.9,23.9 91.9,38.2 92.0,49.0 86.6,50.8 71.0,53.9 55.9,55.2 29.0,67.8 30.2,70.0 30.3,73.6 26.1,76.2 20.6,71.6 17.0,65.3 19.9,63.1 8.0,42.2 15.3,38.8 11.8,31.3 27.1,23.8 30.9,31.5z" style="--len:257"/></svg><svg viewBox="0 0 100 100" style="--i:53"><title>Кладбище Остров Декабристов</title><path d="M26.4,77.6 L74.5,47.8 92.0,39.7 82.6,29.4 75.5,20.2 61.1,30.0 54.6,33.1 53.5,32.0 32.6,50.0 15.3,50.3 11.6,52.7 12.2,54.5 11.7,56.1 8.0,59.3 13.4,79.8 18.2,79.6 26.4,77.6z" style="--len:220"/></svg><svg viewBox="0 0 100 100" style="--i:54"><title>Петропавловское кладбище</title><path d="M26.2,88.9 L8.0,30.1 72.7,10.3 92.0,75.1 75.5,81.2 73.2,86.2 65.4,87.5 60.5,89.7 56.9,77.4 26.2,88.9z" style="--len:279"/></svg><svg viewBox="0 0 100 100" style="--i:55"><title>Стрельнинское кладбище</title><path d="M8.0,53.3 L76.1,71.9 81.6,49.7 89.2,51.9 92.0,38.9 89.4,35.1 81.7,33.4 79.5,33.8 78.1,38.6 33.2,28.1 31.3,36.8 12.6,32.9 8.0,53.3z" style="--len:229"/></svg><svg viewBox="0 0 100 100" style="--i:56"><title>Лахтинское кладбище</title><path d="M32.1,8.0 L28.1,86.8 32.1,88.9 33.8,88.3 65.9,92.0 71.9,10.6 32.1,8.0z" style="--len:239"/></svg><svg viewBox="0 0 100 100" style="--i:57"><title>Кладбище Красная Горка 2</title><path d="M8.0,30.7 L28.9,27.2 28.6,39.4 58.3,43.5 60.2,34.8 67.3,34.2 73.6,36.4 75.3,50.2 81.1,52.5 92.0,66.7 76.9,72.8 59.1,72.4 35.0,66.1 38.1,53.6 34.3,46.0 26.6,47.1 23.9,61.0 13.6,58.0 8.0,30.7z" style="--len:265"/></svg><svg viewBox="0 0 100 100" style="--i:58"><title>Казанское кладбище (Рыбацкое)</title><path d="M63.1,30.8 L92.0,50.5 67.0,86.7 8.0,49.7 33.7,13.3 63.1,30.8z" style="--len:227"/></svg><svg viewBox="0 0 100 100" style="--i:59"><title>Токсовское кладбище</title><path d="M13.3,63.9 L13.4,66.2 8.0,69.1 11.5,79.7 34.8,81.7 66.8,72.8 64.0,60.6 76.7,54.2 84.2,52.1 92.0,51.5 87.5,32.2 78.4,35.0 76.4,33.9 75.5,32.0 75.2,28.2 59.2,26.5 59.1,18.4 36.4,18.3 37.6,31.2 31.1,36.3 26.0,39.1 14.0,41.9 11.7,43.9 10.2,50.1 12.4,57.2 13.3,63.9z" style="--len:266"/></svg><svg viewBox="0 0 100 100" style="--i:60"><title>Левашовское мемориальное кладбище</title><path d="M9.1,53.2 L8.0,76.3 14.0,84.3 19.5,85.5 39.8,87.8 46.6,86.8 51.9,84.1 60.3,73.6 92.0,48.1 75.5,37.9 14.2,12.2 9.0,23.4 8.1,31.6 9.1,53.2z" style="--len:254"/></svg><svg viewBox="0 0 100 100" style="--i:61"><title>Кладбище Ивановское</title><path d="M44.0,76.1 L8.0,40.9 60.3,23.9 92.0,54.9 44.0,76.1z" style="--len:202"/></svg><svg viewBox="0 0 100 100" style="--i:62"><title>Покровское кладбище</title><path d="M80.5,92.0 L78.1,76.2 77.8,66.4 75.6,53.8 62.8,29.9 59.7,8.0 53.4,8.4 47.6,11.3 47.2,14.9 39.1,21.6 36.0,18.5 30.3,14.9 19.6,30.4 25.8,45.6 28.8,47.8 21.9,60.2 22.5,60.7 21.3,62.3 20.9,61.9 19.5,64.3 37.8,72.9 69.1,84.8 75.5,91.9 80.5,92.0z" style="--len:253"/></svg><svg viewBox="0 0 100 100" style="--i:63"><title>Старое кладбище деревни Смольная</title><path d="M74.3,15.2 L92.0,56.2 25.7,84.8 8.0,43.9 74.3,15.2z" style="--len:234"/></svg><svg viewBox="0 0 100 100" style="--i:64"><title>Рябовское кладбище</title><path d="M14.1,73.7 L32.5,8.0 80.9,13.0 79.8,32.6 85.9,34.2 84.0,57.8 77.5,78.8 35.8,92.0 14.1,73.7z" style="--len:261"/></svg></div>
+      <p class="caption">Каждая линия — настоящая граница участка, шестьдесят пять штук. Собраны из OpenStreetMap и сшиты нами. На сайте вместо них будет карта Яндекса — это просто опознавательный знак проекта.</p>
     </div>
   </div>
 </section>
 
 <hr class="rule">
 
-<!-- ───────────────────────────────────────────── почему памятники -->
-<section class="surface">
-  <div class="wrap">
-    <p class="eyebrow">Почему именно эта ниша <span class="how">Wordstat API, Yandex Search API, Росстат, отраслевое исследование</span></p>
-    <div class="narrow">
-      <h2>Пять условий сошлись в одной точке</h2>
-      <p class="lead" style="margin-top:var(--s3)">Объём, свободный вход, растущий спрос, умеренная сезонность и высокий чек. Больше ни одна ниша проекта не собрала все пять.</p>
-    </div>
-
-    <div class="tbl-scroll">
-      <table>
-        <caption>Памятники и надгробия, Санкт-Петербург</caption>
-        <thead><tr><th>Что мерили</th><th>Значение</th><th>Откуда</th></tr></thead>
-        <tbody>
-          <tr><td>Потолок спроса по СПб</td><td>15 000 – 20 000 показов/мес</td><td>Wordstat<span class="tag">расчёт</span></td></tr>
-          <tr><td>Топ-3 занято сильными доменами</td><td><strong>4&nbsp;%</strong></td><td>Search API, 8 запросов<span class="tag">факт</span></td></tr>
-          <tr><td>Тренд за два года</td><td><strong>+39&nbsp;%</strong></td><td>помесячная динамика<span class="tag">факт</span></td></tr>
-          <tr><td>Сезонность</td><td>1,8 · пик в апреле</td><td>Wordstat<span class="tag">факт</span></td></tr>
-          <tr><td>Чек услуги</td><td>30 000 – 200 000 ₽</td><td>сайты мастерских<span class="tag g">витрина</span></td></tr>
-          <tr><td>Агрегаторы в выдаче</td><td>нет ни одного</td><td>Search API<span class="tag">факт</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="notes">
-      <div class="note">
-        <h3>Проверка вторым способом</h3>
-        <p>Показы меряют намерения, а не сделки. Взяли демографию: в Петербурге в 2024 году умерло 62 471 человек.<span class="tag">факт</span> Отсюда 2 300–2 700 памятников в месяц.<span class="tag">расчёт</span></p>
-        <p>Wordstat говорит 15–20 тысяч показов. Семь показов на одну сделку — правдоподобно для ниши, где человек ищет несколько дней. <strong>Два независимых счёта сошлись.</strong></p>
-      </div>
-      <div class="note">
-        <h3>Рынок растёт, и не везде</h3>
-        <p>Рынок ритуальных услуг Петербурга — 9,4 млрд ₽ за 2024 год, <strong>+11&nbsp;% к предыдущему</strong>.<span class="tag">факт</span> Московский за тот же период упал на 7,7&nbsp;%.</p>
-        <p>Ритуальные товары — 30&nbsp;% оборота, это 2,8 млрд ₽ в год по городу.<span class="tag">расчёт</span></p>
-      </div>
-      <div class="note">
-        <h3>Касса подтверждена человеком</h3>
-        <p>Обзвонили мастерские памятников из своей базы. Пять разговоров состоялось, <strong>один согласился платить</strong>. Условие назвали сами: <strong>10&nbsp;% от заказа.</strong><span class="tag">факт</span></p>
-        <p>Это единственное число в проекте, полученное от живого покупателя, а не с рекламной страницы. Договорённость пока устная.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────────── конкуренты -->
-<!-- ───────────────────────────────────────────── конкуренты -->
-<section class="wrap">
-  <p class="eyebrow">Что у конкурентов есть и чего нет <span class="how">полный обход 14 191 страницы девяти сайтов ниши</span></p>
-  <div class="narrow">
-    <h2>Свободного места по сведениям почти нет</h2>
-    <p class="lead" style="margin-top:var(--s3)">Обошли девять сайтов ниши целиком и посчитали, что стоит на страницах кладбищ. Считали по собственному тексту страницы, без меню и подвала, чтобы телефон агентства не шёл за телефон кладбища.</p>
-  </div>
-
-  <div class="tbl-scroll">
-    <table>
-      <caption>У скольких сайтов из девяти сведение есть больше чем на половине страниц кладбищ<span class="tag">факт</span></caption>
-      <thead><tr><th>Что человек ищет</th><th class="num">Есть у</th><th>Заполнено</th></tr></thead>
-      <tbody>
-        <tr><td>Поиск захоронения по фамилии</td><td class="num">0 из 9</td><td><span class="fill zero"><i style="--w:2%"></i><b>ни у кого</b></span></td></tr>
-        <tr><td>Телефон в тексте страницы</td><td class="num">2 из 9</td><td><span class="fill"><i style="--w:22%"></i><b>22 %</b></span></td></tr>
-        <tr><td>Ближайшее метро</td><td class="num">2 из 9</td><td><span class="fill"><i style="--w:22%"></i><b>22 %</b></span></td></tr>
-        <tr><td>Часы работы кладбища</td><td class="num">3 из 9</td><td><span class="fill"><i style="--w:33%"></i><b>33 %</b></span></td></tr>
-        <tr><td>Площадь</td><td class="num">3 из 9</td><td><span class="fill"><i style="--w:33%"></i><b>33 %</b></span></td></tr>
-        <tr><td>Как доехать</td><td class="num">5 из 9</td><td><span class="fill"><i style="--w:55%"></i><b>55 %</b></span></td></tr>
-        <tr><td>Дают ли здесь новые участки</td><td class="num">5 из 9</td><td><span class="fill"><i style="--w:55%"></i><b>55 %</b></span></td></tr>
-        <tr><td>Карта на странице</td><td class="num">8 из 9</td><td><span class="fill"><i style="--w:88%"></i><b>88 %</b></span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="notes">
-    <div class="note">
-      <h3>Отличаться придётся качеством</h3>
-      <p>Часы, статус, маршрут и карта в нише есть. Разница в том, что за ними стоит: номера автобусов даны без проверки, расстояние считается до середины кладбища, источник у числа не назван.</p>
-      <p>Наше отличие не «у них этого нет», а «у нас это проверено». Продать словами труднее, показать на странице легче.</p>
-    </div>
-    <div class="note">
-      <h3>Топ-3 держат не конкуренты</h3>
-      <p>По именам кладбищ в первой тройке стоят Яндекс.Карты и Википедия — <strong>29 позиций из 42</strong>.<span class="tag">факт</span> Ритуальные службы дают 41&nbsp;% документов, но сидят на позициях 5–11.</p>
-      <p>У энциклопедий нет практики: часов, автобуса от метро, правил установки памятника. Обходим этим.</p>
-    </div>
-    <div class="note">
-      <h3>Разбор целиком</h3>
-      <p>Девять сайтов по каждому показателю: объём, свой текст, скорость на телефоне, цены, кто на связи круглосуточно.</p>
-      <p><a class="btn" href="https://t2754445-debug.github.io/ritual-spb-competitors/">Открыть разбор конкурентов</a></p>
-    </div>
-  </div>
-</section>
-
-<hr class="rule">
-
-<!-- ───────────────────────────────────────────── что собрано -->
-<section class="deep">
-  <div class="wrap">
-    <p class="eyebrow">Что уже работает <span class="how">113 страниц собраны и проверены машиной</span></p>
-    <div class="narrow">
-      <h2>Сайт готов к публикации</h2>
-      <p class="lead" style="margin-top:var(--s3); color:#E4EFF7">Пять дней работы. Не тексты, а добыча: официальные реестры, маршруты, спрос. Ниже то, что реально закрыто.</p>
-    </div>
-
-    <div class="cards">
-      <div class="card"><b>113</b><span>страниц собрано: 65 кладбищ, памятники, уход, справка. Ни одной битой ссылки</span></div>
-      <div class="card"><b>51</b><span>кладбище с проверенным маршрутом: автобус попадает на страницу, только если реально идёт от метро до кладбища</span></div>
-      <div class="card"><b>40</b><span>кладбищ с официальными часами и телефоном из городского реестра</span></div>
-      <div class="card"><b>39</b><span>кладбищ со статусом по постановлению города: дают ли здесь новые участки</span></div>
-      <div class="card"><b>598</b><span>запросов из Яндекса закрыты страницами. Ещё 59 запросов без страницы — их надо сделать</span></div>
-      <div class="card"><b>65</b><span>кладбищ Петербурга и области в справочнике, у каждого своя страница</span></div>
-    </div>
-
-    <div class="notes">
-      <div class="note">
-        <h3>Что значит «598 запросов»</h3>
-        <p>Собрали список фраз, которые люди в Петербурге набирают в Яндексе по нашей теме, и замерили частоту каждой. Получилось 657 фраз со спросом.</p>
-        <p>Под 598 из них на сайте уже есть подходящая страница. Оставшиеся 59 — дыры в структуре: спрос есть, а отвечать нечем. Самая крупная — «ритуальные услуги спб», 1 685 запросов в месяц.</p>
-      </div>
-      <div class="note">
-        <h3>Что значит «маршрут проверен»</h3>
-        <p>Автобус попадает на страницу, только если он реально останавливается и у метро, и у кладбища. Разобрано 1 865 городских маршрутов, связка нашлась у 51 кладбища из 65.</p>
-        <p>Конкуренты пишут номера автобусов списком, без проверки. Ошибка здесь стоит человеку часа в дороге.</p>
-      </div>
-      <div class="note">
-        <h3>Откуда официальные данные</h3>
-        <p>Городская спецслужба по вопросам похоронного дела публикует адрес, телефон и режим по каждому городскому кладбищу. Постановление правительства города № 377 делит кладбища на перечни — из него виден статус.</p>
-        <p>Это открытые источники. Их сила не в редкости, а в том, что на них можно сослаться.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────────── прототип -->
-<section class="wrap">
-  <p class="eyebrow">Как это выглядит <span class="how">рабочий прототип, дизайн будет переработан</span></p>
-  <div class="narrow">
-    <h2>Страница кладбища целиком</h2>
-    <p class="lead" style="margin-top:var(--s3)">Смоленское — самое запрашиваемое кладбище города, 20 107 показов в месяц. Прокрутите рамку: это вся страница, от шапки до подвала.</p>
-  </div>
-
-  <div class="frame">
-    <div class="frame-bar">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <span>/kladbischa/smolenskoe/</span>
-      <em>прокручивается</em>
-    </div>
-    <div class="frame-view" tabindex="0" aria-label="Прокручиваемый снимок страницы кладбища">
-      <img src="assets/cemetery-page.jpg" alt="Страница Смоленского кладбища: таблица фактов, блок «как доехать» с маршрутами, карта с контуром, что есть на месте, история, мастерские поблизости, вопросы" width="1000" height="5625">
-    </div>
-  </div>
-
-  <div class="notes">
-    <div class="note">
-      <h3>Проверено машиной</h3>
-      <p>113 страниц: <strong>0 битых ссылок, 0 страниц без входящих ссылок, 0 повторяющихся заголовков</strong>, 0 ссылок не на тот источник. Разметка для поисковика валидна.<span class="tag">факт</span></p>
-    </div>
-    <div class="note">
-      <h3>Опознавательный знак — контур</h3>
-      <p>Вместо фотографий на карточках стоит настоящая граница участка. Чужие снимки брать нельзя, свои снимать 65 раз дорого, а фото чужих могил выглядят навязчиво. Контур показывает место, не показывая горе.</p>
-    </div>
-    <div class="note">
-      <h3>Чего на сайте нет</h3>
-      <p>Часов работы там, где их не знаем — вместо них «уточняется» и телефон. Времени первого автобуса: API отдаёт ближайший рейс, а не первый, и мы сняли колонку целиком, чтобы не отправить человека на два часа позже.</p>
-    </div>
-  </div>
-</section>
-
-<hr class="rule">
-
-<!-- ───────────────────────────────────────────── чем отличаемся -->
+<!-- ───────────────────────────────────────────── о чём разговор -->
 <section class="wrap tight">
-  <p class="eyebrow">Чем отличаемся <span class="how">проверяется на любой странице за минуту</span></p>
-  <dl class="diff">
-    <div>
-      <dt>Маршрут доказан</dt>
-      <dd>Автобус попадает на страницу, только если реально останавливается и у метро, и у кладбища. У конкурентов — список номеров без проверки.</dd>
-    </div>
-    <div>
-      <dt>Расстояние до ворот</dt>
-      <dd>На Южном кладбище центр участка и ближайший вход — разница в двадцать минут пешком. Считаем до ворот.</dd>
-    </div>
-    <div>
-      <dt>Границы свои</dt>
-      <dd>Вместо чужих фотографий на карточках стоит схема самого участка. Права на снимки не нужны, и фото чужих могил в выдаче не мелькает.</dd>
-    </div>
-    <div>
-      <dt>У каждого числа есть источник</dt>
-      <dd>Под каждой таблицей написано, откуда данные. Отдельная проверка следит, чтобы подпись не уехала на чужой источник — она уже поймала три такие ошибки.</dd>
-    </div>
-  </dl>
-</section>
-
-<hr class="rule">
-
-<!-- ───────────────────────────────────────────── деньги -->
-<!-- ───────────────────────────────────────────── деньги -->
-<section class="wrap">
-  <p class="eyebrow">Деньги <span class="how">воронка посчитана скриптом model.py в этом же репозитории</span></p>
   <div class="narrow">
-    <h2>Одного потока мало. Нужна корзина</h2>
-    <p class="lead" style="margin-top:var(--s3)">Человек ходит на могилу двадцать лет. Ритуальные службы работают первые три дня, мастерские — момент покупки памятника. На остальном отрезке его не обслуживает никто, и это отрезок, где можно продать не одну вещь, а шесть.</p>
+    <p class="eyebrow">Коротко <span class="how">три абзаца, дальше — по разделам</span></p>
+    <h2>О чём разговор</h2>
+    <p class="lead" style="margin-top:var(--s3)">Есть готовый сайт-справочник по кладбищам Петербурга и области. Он не про похороны в первые три дня — этим занимаются ритуальные службы. Он про следующие двадцать лет, когда человек ездит на могилу, ставит памятник, заказывает уборку и венки к датам.</p>
+    <p>Ниша выбрана не на ощупь: прогнали 233 гипотезы через частотность Яндекса, замерили выдачу по 413 запросам, разобрали 4 228 документов из топ-10. Все пять условий сошлись в одной нише — этой.</p>
+    <p>Техническая половина сделана. Дальше проект упирается в то, что делается разговорами: договоры с мастерскими, администрации кладбищ, исполнители на уход за могилами. Это и есть предмет партнёрства.</p>
   </div>
 
-  <div class="tbl-scroll">
-    <table>
-      <caption>Что продаём. Двенадцатый месяц, средний сценарий<span class="tag g">догадка</span> в долях и конверсиях</caption>
-      <thead><tr><th>Поток</th><th>Кто исполнитель</th><th class="num">Наша маржа с заказа</th><th class="num">Заказов в месяц</th><th>Повторяется</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Памятники и надгробия</strong></td><td>мастерская-партнёр</td><td class="num">3 000 – 5 000 ₽</td><td class="num">2,2</td><td>раз в жизни</td></tr>
-        <tr><td><strong>Уход за могилой</strong></td><td>наш человек</td><td class="num">1 600 – 2 400 ₽</td><td class="num">3,3</td><td><strong>да, сезонно</strong></td></tr>
-        <tr><td><strong>Венки и цветы</strong></td><td>знакомая компания</td><td class="num">800 – 1 200 ₽</td><td class="num">3,0</td><td><strong>да, к датам</strong></td></tr>
-        <tr><td><strong>Ограда, плитка, цветник</strong></td><td>мастерская-партнёр</td><td class="num">2 000 – 4 000 ₽</td><td class="num">1,4</td><td>редко</td></tr>
-        <tr><td><strong>Гравировка, портрет, ремонт</strong></td><td>мастерская-партнёр</td><td class="num">1 000 – 2 000 ₽</td><td class="num">0,9</td><td>редко</td></tr>
-        <tr><td><strong>Съездить вместо вас</strong></td><td>наш человек</td><td class="num">1 500 – 3 000 ₽</td><td class="num">1,3</td><td><strong>да</strong></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="caption">«Съездить вместо вас» — прибрать могилу к дате и прислать фото и видео. Услуга для тех, кто уехал из города, а родные лежат здесь. Исполнитель наш, посредника нет, и повод возвращается каждый год. Маржа с памятника — со слов мастерской, с венка — со слов владельца; остальные вилки пока оценка.</p>
-
-  <div class="tbl-scroll">
-    <table>
-      <caption>Сколько людей приходит и сколько оставляет заявку. Первые деньги — не раньше третьего месяца</caption>
-      <thead><tr><th>Месяц</th><th class="num">Визиты из поиска</th><th class="num">Заявки</th><th class="num">Выручка, ₽/мес</th></tr></thead>
-      <tbody>
-        <tr><td>3-й, плохо</td><td class="num">715</td><td class="num">3</td><td class="num">1 500 – 2 500</td></tr>
-        <tr><td>3-й, средне</td><td class="num">1 300</td><td class="num">5</td><td class="num">2 700 – 4 500</td></tr>
-        <tr><td>6-й, плохо</td><td class="num">2 500</td><td class="num">10</td><td class="num">5 100 – 8 700</td></tr>
-        <tr><td>6-й, средне</td><td class="num">4 550</td><td class="num">17</td><td class="num">9 400 – 15 900</td></tr>
-        <tr><td>6-й, хорошо</td><td class="num">6 825</td><td class="num">26</td><td class="num">14 000 – 23 800</td></tr>
-        <tr><td>12-й, плохо</td><td class="num">5 360</td><td class="num">20</td><td class="num">11 000 – 18 700</td></tr>
-        <tr class="total"><td>12-й, средне</td><td class="num">9 750</td><td class="num">37</td><td class="num">20 000 – 34 000</td></tr>
-        <tr><td>12-й, хорошо</td><td class="num">14 625</td><td class="num">56</td><td class="num">30 100 – 51 000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="caption">Трафика много, конверсия низкая: три четверти посетителей приходят за справкой — «как доехать», «во сколько открывается». Такой человек редко оставляет заявку в тот же день, но он запоминает, куда зашёл. Считаем 1,2&nbsp;% с коммерческой страницы и 0,15&nbsp;% со справочной. Это оценки, они проверяются только на живом трафике.</p>
-
-  <div class="notes pairs">
-    <div class="risk">
-      <h3>На одном городе двоим не хватит</h3>
-      <p>Двадцать–тридцать четыре тысячи в месяц к концу первого года — это не доход на двоих, это доказательство, что схема работает.</p>
-      <p class="fix">Дальше два пути, и они складываются: расширять корзину услуг на той же аудитории и повторять город за городом. Сайт для нового города собирается за неделю тем же конвейером.</p>
-    </div>
-    <div class="risk">
-      <h3>Если повторить в пяти городах</h3>
-      <p>Каждый следующий город запускаем с отставанием в квартал. К двадцать четвёртому месяцу от старта Петербурга — <strong>53 000 – 90 000 ₽ в месяц</strong> суммарно.<span class="tag g">расчёт</span></p>
-      <p class="fix">Узкое место не техническое: на каждый город нужен свой партнёр-мастерская. Обзвон в Петербурге дал одного согласного из пяти.</p>
-    </div>
+  <div class="cards">
+    <div class="card"><b>233</b><span>гипотезы прогнаны через спрос, осталась одна</span></div>
+    <div class="card"><b>113</b><span>страниц собрано и проверено машиной</span></div>
+    <div class="card"><b>8 500</b><span>визитов в месяц к 12-му месяцу, средний сценарий</span></div>
+    <div class="card"><b>6 500 ₽</b><span>вложено деньгами за пять дней работы</span></div>
   </div>
 </section>
 
 <hr class="rule">
 
-<!-- ───────────────────────────────────────────── стоимость -->
-<section class="surface">
-  <div class="wrap">
-    <p class="eyebrow">Что это стоит <span class="how">фактические траты и ближайшая смета</span></p>
-    <div class="narrow">
-      <h2>Вложено пять дней и шесть с половиной тысяч</h2>
-      <p class="lead" style="margin-top:var(--s3)">Проект дешёвый по деньгам и дорогой по вниманию. Основной расход — не сервера, а разговоры с людьми: мастерские, администрации кладбищ, поставщик венков.</p>
-    </div>
-
-    <div class="tbl-scroll">
-      <table>
-        <caption>Уже потрачено<span class="tag">факт</span></caption>
-        <thead><tr><th>Что</th><th class="num">Сколько</th></tr></thead>
-        <tbody>
-          <tr><td>Время</td><td class="num">5 дней</td></tr>
-          <tr><td>Нейросети на сбор и сборку</td><td class="num">5 000 ₽</td></tr>
-          <tr><td>Сервер для доступа к госданным</td><td class="num">1 500 ₽</td></tr>
-          <tr class="total"><td>Итого деньгами</td><td class="num">6 500 ₽</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="tbl-scroll">
-      <table>
-        <caption>Дальше, до первых денег</caption>
-        <thead><tr><th>Что</th><th class="num">Сколько</th><th>Как часто</th></tr></thead>
-        <tbody>
-          <tr><td>Домен <span class="tag">факт</span></td><td class="num">1 000 ₽</td><td>в год</td></tr>
-          <tr><td>Хостинг в России, требование закона о персональных данных <span class="tag">расчёт</span></td><td class="num">1 000 ₽</td><td>в месяц</td></tr>
-          <tr><td>Коллтрекинг с записью разговоров <span class="tag g">догадка</span></td><td class="num">3 000 ₽</td><td>в месяц</td></tr>
-          <tr><td>Нейросети на наполнение 160 тысяч знаков <span class="tag">расчёт</span></td><td class="num">15 000 ₽</td><td>разово</td></tr>
-          <tr><td>Обзвон 23 администраций</td><td class="num">≈ 4 часа</td><td>разово</td></tr>
-          <tr class="total"><td>Четыре месяца до первых заявок</td><td class="num">32 000 ₽</td><td></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="caption">Юридический контур уже стоит: уведомление в Роскомнадзор подано, работаем через действующее ИП. Отдельного юрлица под старт не нужно.</p>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────────── риски -->
+<!-- ───────────────────────────────────────────── карта разделов -->
 <section class="wrap">
-  <p class="eyebrow">Риски <span class="how">все четыре названы до подписи, а не после</span></p>
+  <p class="eyebrow">Разбор по разделам <span class="how">каждый раздел отвечает на один вопрос и стоит на своих числах</span></p>
   <div class="narrow">
-    <h2>Что может не получиться</h2>
-    <p class="lead" style="margin-top:var(--s3)">Проект уже дважды промахивался на числах с рекламных страниц. Поэтому здесь только то, что действительно может подвести, с ценой вопроса.</p>
+    <h2>Что где смотреть</h2>
+    <p class="lead" style="margin-top:var(--s3)">Читать подряд не обязательно. Если времени мало — четвёртый, девятый и десятый разделы: почему эта ниша, сколько придёт людей, сколько это денег.</p>
   </div>
 
-  <div class="notes pairs">
-    <div class="risk">
-      <h3>Платят за состоявшийся заказ, а не за заявку</h3>
-      <p>Если мастерская не закрыла клиента — мы не получили ничего, хотя работу сделали. Риск конверсии на нас.</p>
-      <p class="fix">Лечится переходом на фиксированную сумму за квалифицированный звонок после калибровки — восемь недель или пятьдесят звонков. И коллтрекингом с записью: при 10&nbsp;% у партнёра прямой интерес говорить «не закрыли», и проверить это нечем.</p>
-    </div>
-    <div class="risk">
-      <h3>Первые деньги не раньше третьего месяца</h3>
-      <p>Индексация нового домена — недели, выход на трафик — 4–8 недель поверх. Плюс цикл сделки по памятнику 1,5–3 месяца.</p>
-      <p class="fix">Ни объём собранных данных, ни скорость сборки этого не меняют. Уход за могилой сокращает разрыв: цикл три дня, деньги приходят с первой же заявки.</p>
-    </div>
-    <div class="risk">
-      <h3>Десять процентов названы одним человеком</h3>
-      <p>Пять разговоров, один согласился. Ставка не проверена на втором и третьем партнёре, договорённость устная.</p>
-      <p class="fix">Первая задача на переговорах: три-четыре мастерские вместо одной и письменное соглашение. Без второго партнёра любая заявка упирается в одного исполнителя.</p>
-    </div>
-    <div class="risk">
-      <h3>Кремация срезает адресный рынок</h3>
-      <p>В крупных городах кремируют 60–70&nbsp;%.<span class="tag">факт</span> При кремации памятник либо не ставят, либо ставят меньше и дешевле.</p>
-      <p class="fix">В расчёте заложено, что пятая часть урн уходит в родовую могилу с памятником — сама доля не проверена. Если она окажется 5&nbsp;%, рынок сжимается с 2 300–2 700 памятников в месяц до 1 700–2 200.</p>
-    </div>
+  <div class="hub">
+    <a class="hub-card" href="pochemu-vzyalsya.html">
+      <h3>Почему я за это взялся</h3>
+      <p>Чужой кейс, с которого всё началось, и что из него переносится сюда.</p>
+      <span class="key">Заготовка под твой рассказ</span>
+    </a>
+    <a class="hub-card" href="kak-vybirali.html">
+      <h3>Как выбирали нишу</h3>
+      <p>Что вообще искали, пять волн перебора, четыре вопроса отсева и правило, которое держится на всех волнах.</p>
+      <span class="key">233 гипотезы · 59 ниш замерено</span>
+    </a>
+    <a class="hub-card" href="reyting.html">
+      <h3>Все ниши с оценками</h3>
+      <p>Полное ранжирование: кто прошёл, кто отвалился и по какой причине. Отклонённые — поимённо.</p>
+      <span class="key">Топ-20 по входу · топ-20 по объёму</span>
+    </a>
+    <a class="hub-card" href="pochemu-eta.html">
+      <h3>Почему именно памятники</h3>
+      <p>Пять условий с расшифровкой каждого числа. Спрос проверен вторым способом — через демографию.</p>
+      <span class="key">Ключевой раздел</span>
+    </a>
+    <a class="hub-card" href="konkurenty.html">
+      <h3>Что у конкурентов</h3>
+      <p>Девять сайтов ниши обойдены целиком. Что у них есть, чего нет и где единственная настоящая дыра.</p>
+      <span class="key">14 191 страница · 8,4 млн слов</span>
+    </a>
+    <a class="hub-card" href="dannye.html">
+      <h3>Что уже собрано</h3>
+      <p>Реестры, маршруты, статусы, семантика. И честно — что из собранного оказалось лишним.</p>
+      <span class="key">Пять дней добычи</span>
+    </a>
+    <a class="hub-card" href="sayt.html">
+      <h3>Из чего состоит сайт</h3>
+      <p>Все разделы справочника и прототип страницы кладбища целиком, от шапки до подвала.</p>
+      <span class="key">113 страниц · снимок страницы</span>
+    </a>
+    <a class="hub-card" href="kontent.html">
+      <h3>Контент и чем отличаемся</h3>
+      <p>О чём пишем и в каком объёме. Разбор структуры сильнейшего конкурента и что берём оттуда.</p>
+      <span class="key">Отличие строится на контенте</span>
+    </a>
+    <a class="hub-card" href="trafik.html">
+      <h3>Сколько придёт людей</h3>
+      <p>Прогноз посещаемости от собственного ядра. Худший, средний и лучший ход событий по месяцам.</p>
+      <span class="key">4 100 – 12 900 к 12-му месяцу</span>
+    </a>
+    <a class="hub-card" href="dengi.html">
+      <h3>Деньги</h3>
+      <p>Шесть потоков выручки на одной аудитории, воронка от визита до заказа, смета до первых денег.</p>
+      <span class="key">17 500 – 29 600 ₽/мес к 12-му</span>
+    </a>
+    <a class="hub-card" href="rynok.html">
+      <h3>Спрос и цены по услугам</h3>
+      <p>Сколько людей в Петербурге ищет венок, ограду, уборку могилы — и почём это продаётся у конкурентов.</p>
+      <span class="key">58 156 запросов · 2 719 карточек с ценой</span>
+    </a>
+    <a class="hub-card" href="riski.html">
+      <h3>Что может не получиться</h3>
+      <p>Четыре риска, названные до подписи, с ценой вопроса и способом лечения.</p>
+      <span class="key">Читать до решения</span>
+    </a>
+    <a class="hub-card" href="plan.html">
+      <h3>Кто что делает и когда</h3>
+      <p>Разделение ролей, очередь на 90 дней и что дальше — повтор конвейера в других городах.</p>
+      <span class="key">Семь шагов по порядку</span>
+    </a>
   </div>
 </section>
 
 <hr class="rule">
 
-<!-- ───────────────────────────────────────────── роли -->
-<section class="wrap">
-  <p class="eyebrow">Кто что делает <span class="how">разделение по тому, кто чем занимается лучше</span></p>
-  <h2 class="narrow">Техника на мне, люди и договорённости на тебе</h2>
-
-  <div class="roles">
-    <div>
-      <h3>Владимир</h3>
-      <ul>
-        <li>Сбор данных, сайт, наполнение, вся техника</li>
-        <li>Поисковое продвижение и ссылочная база</li>
-        <li>Домен, хостинг, форма заявки, коллтрекинг</li>
-        <li>ИП, уведомление в Роскомнадзор, приём платежей</li>
-        <li>Подключение внешних источников и сервисов</li>
-        <li>Сайты для следующих городов</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Татьяна</h3>
-      <ul>
-        <li>Договоры с мастерскими: три-четыре вместо одной</li>
-        <li>Выбор подрядчика и условия работы</li>
-        <li>Администрации кладбищ: часы, статус, бытовые условия</li>
-        <li>Поиск и найм исполнителей на уход за могилами</li>
-        <li>Приём звонков на первом этапе, пока не наймём человека</li>
-        <li>Операционное управление всем этим</li>
-      </ul>
-    </div>
-  </div>
-  <p class="caption">Вход временем. К вопросу о деньгах возвращаемся, когда станет видно, сколько стоит следующий шаг — смета выше даёт порядок цифр.</p>
-</section>
-
-<hr class="rule">
-
-<!-- ───────────────────────────────────────────── план -->
-<section class="wrap">
-  <p class="eyebrow">Ближайшие 90 дней <span class="how">очередь: каждый шаг открывает следующий</span></p>
-  <h2 class="narrow">Порядок, а не список</h2>
-
-  <ol class="plan">
-    <li><div><h3>Визуал и наполнение</h3><p>Дизайн переработать по собранной библиотеке блоков конкурентов. Дописать 160 тысяч знаков — страницы держатся на 300–800 знаках там, где нужно 4 000.</p></div></li>
-    <li><div><h3>Домен и публикация</h3><p>Имя выбираем вместе, с толком. Пока можно поднять сайт на бесплатном хостинге и обкатать.</p></div></li>
-    <li><div><h3>Индексация</h3><p>Вебмастер, регион, карта сайта, массовая отправка страниц на переобход. Дальше — недели ожидания, на которые повлиять нельзя.</p></div></li>
-    <li><div><h3>Обзвон 23 администраций</h3><p>Часы для областных кладбищ, статус, вода, инвентарь, планировка участков. Скрипт разговора написан, база с телефонами собрана.</p></div></li>
-    <li><div><h3>Мастерские и коллтрекинг</h3><p>Три-четыре партнёра, письменное соглашение, наш номер с записью разговора. До этого шага заявки некому передавать.</p></div></li>
-    <li><div><h3>Прайс на венки</h3><p>Разбор цен на маркетплейсах и профильных сайтах — чтобы прийти к поставщику с пониманием нужной закупочной цены, а не за прайсом.</p></div></li>
-    <li><div><h3>Первый трафик и первые заявки</h3><p>Смотрим, что реально идёт из поиска, и на чём люди оставляют заявку. Отсюда считаем настоящие конверсии вместо оценок.</p></div></li>
-  </ol>
-</section>
-
-<hr class="rule">
-
-<!-- ───────────────────────────────────────────── дальше -->
+<!-- ───────────────────────────────────────────── из чего состоит сайт -->
 <section class="deep">
   <div class="wrap">
-    <p class="eyebrow">Дальше <span class="how">две линии роста, обе начинаются после первых клиентов в Петербурге</span></p>
+    <p class="eyebrow">Что это за сайт <span class="how">разделы, которые уже собраны и стоят на своих страницах</span></p>
     <div class="narrow">
-      <h2>Города и поиск захоронений</h2>
-      <p class="lead" style="margin-top:var(--s3); color:#E4EFF7">Первая линия понятная и скучная: тот же конвейер на другой город. Вторая — то, чего в стране нет ни у кого, и потому дороже.</p>
+      <h2>Не одна тема, а весь круг вопросов</h2>
+      <p class="lead" style="margin-top:var(--s3); color:#E4EFF7">Человек приходит с одним вопросом — «как доехать до Южного» — и остаётся с десятком. Где искать могилу деда. Дают ли здесь новые участки. Сколько стоит памятник и когда его можно ставить. Что положено по пособию. Сайт отвечает на всё это в одном месте.</p>
     </div>
 
-    <div class="notes pairs">
-      <div class="note">
-        <h3>Города</h3>
-        <p>Сайт для нового города собирается за неделю: тот же конвейер, другие данные. Масштабируемся поддоменами на одном домене — поисковик присваивает регион сайту целиком, поэтому папки не работают, а новый домен начинает с нулевого возраста. Так делают все пять сетей ниши.</p>
-        <p><strong>Узкое место не техническое.</strong> Сайт делается за неделю, партнёр — нет: на каждый город нужно шесть-десять звонков мастерским. Сайт без партнёра — это заявки, которые некому передать.</p>
+    <div class="sitemap">
+      <div>
+        <h3>Справочник</h3>
+        <ul>
+          <li>Все кладбища <span>65 страниц</span></li>
+          <li>Поминальные дни</li>
+          <li>Крематории и колумбарии</li>
+          <li>Поиск захоронений</li>
+          <li>Место на кладбище</li>
+        </ul>
       </div>
-      <div class="note">
-        <h3>Поиск захоронения</h3>
-        <p>Ни один сайт ниши не даёт найти могилу по фамилии.<span class="tag">факт</span> Причина не в лени: единой открытой базы в стране нет. По Петербургу поиск ведёт городская служба на своём сайте, по остальной стране — никто.</p>
-        <p>Спрос при этом большой: «найти захоронение» — <strong>22 931 запрос в месяц по России</strong>, «по фамилии» — 5 853.<span class="tag">факт</span> Люди ищут и не находят.</p>
-        <p>Это отдельный продукт, а не блок на странице. Собирать его придётся руками: запросы в архивы, договорённости с администрациями, оцифровка книг учёта. Долго и не бесплатно — зато повторить смогут немногие.</p>
-        <p>Первый шаг дешёвый: платная услуга «найдём могилу по запросу». Человек оставляет фамилию, мы поднимаем архив и едем на место. Проверим спрос настоящими деньгами, прежде чем строить базу.</p>
+      <div>
+        <h3>Работы и товары</h3>
+        <ul>
+          <li>Памятники <span>гранит, мрамор, плита, крест</span></li>
+          <li>Уход за могилой <span>уборка, ограда, цветник</span></li>
+          <li>Венки и ленты</li>
+          <li>Надписи и эпитафии</li>
+          <li>Гравировка, портрет, демонтаж</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Справка</h3>
+        <ul>
+          <li>Цены на всё по городу</li>
+          <li>Правила установки памятника</li>
+          <li>Что делать после смерти близкого</li>
+          <li>Пособие на погребение</li>
+          <li>Какие нужны документы</li>
+          <li>Поминки, отпевание</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Отдельные темы</h3>
+        <ul>
+          <li>Часовня Ксении Петербургской</li>
+          <li>Литераторские мостки</li>
+          <li>Блокадные захоронения</li>
+          <li>Кремация и колумбарий</li>
+        </ul>
       </div>
     </div>
+    <p class="caption" style="color:#DDEBF5">Это не план на будущее — все перечисленные разделы уже существуют страницами. Чего не хватает по объёму текста и что дописывается в первую очередь — <a href="kontent.html" style="color:#fff">в разделе про контент</a>.</p>
   </div>
 </section>
 
@@ -767,16 +228,16 @@ footer p{margin-bottom:.5em}
 <section class="wrap close">
   <div class="narrow">
     <h2>Что решаем</h2>
-    <p class="lead">Ниша выбрана не на ощупь, а отсевом двухсот тридцати трёх гипотез. Данные собраны и проверены. Сайт есть. Единственный человек, сказавший «да», сказал это по телефону и без бумаги.</p>
+    <p class="lead">Ниша выбрана отсевом двухсот тридцати трёх гипотез. Данные собраны и проверены. Сайт есть. Единственный человек, сказавший «да», сказал это по телефону и без бумаги.</p>
     <p>Дальше проект упирается ровно в то, что делается разговорами: мастерские, администрации, исполнители, поставщик венков. Это твоя часть, и без неё техническая половина никуда не едет.</p>
     <p>Ближайший разговор — по трём вещам: сколько времени готова дать в первый месяц, с каких мастерских начинаем и как выбираем имя домена.</p>
+    <p style="margin-top:var(--s4)"><a class="btn" href="pochemu-eta.html">Начать с главного раздела</a></p>
   </div>
 </section>
 
 <footer class="wrap">
   <p>Все числа помечены источником: <span class="tag">факт</span> — получено из API, госреестра или посчитано по нашим данным. <span class="tag">расчёт</span> — выведено из фактов. <span class="tag g">витрина</span> — взято с рекламной страницы, это потолок, а не ставка. <span class="tag g">догадка</span> — оценка, строить на ней решения нельзя.</p>
   <p>Замеры: Wordstat API v2, Yandex Search API v2, Росстат, отраслевое исследование рынка ритуальных услуг, полный обход девяти сайтов ниши. Данные о кладбищах: OpenStreetMap, СПб ГКУ «Специализированная служба по вопросам похоронного дела», постановление Правительства Санкт-Петербурга № 377, API Организатора перевозок.</p>
-  <p>Расчёт воронки воспроизводится скриптом <code>model.py</code> в этом репозитории — там же все входные допущения.</p>
 </footer>
 
 </body>

@@ -9,14 +9,17 @@
 справочные: «как доехать», «часы работы». Такой человек редко оставляет
 заявку в тот же день. Заодно добавлены потоки сверх трёх исходных.
 """
-import json, pathlib
+import json, pathlib, sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ── ВХОДЫ ───────────────────────────────────────────────────────────────
-# Ядро: 598 фраз со спросом покрыты страницами, сумма показов 276 735 [факт],
-# но фразы вложены друг в друга. Без двойного счёта остаётся порядка 65 000.
-POOL   = 65_000                                    # [расчёт] уникальных показов/мес по СПб
-SHARE  = {3: 0.02, 6: 0.07, 12: 0.15}              # [догадка] какую долю показов забираем кликами
-SPREAD = (0.55, 1.0, 1.5)                          # [догадка] плохо / средне / хорошо
+# Визиты не пересчитываются здесь заново: их считает traffic.py от ядра
+# и кликабельности позиций, и это единственный источник. Если разойдутся —
+# разойдутся и деньги, поэтому читаем готовое.
+VISITS = json.load(open(pathlib.Path(__file__).parent / "traffic.json",
+                        encoding="utf-8"))["visits"]        # [расчёт] traffic.py
 
 COMM_SHARE = 0.22    # [расчёт] доля коммерческого трафика: каталог, услуги, цены
 CR_COMM    = 0.012   # [догадка] визит -> заявка на коммерческой странице
@@ -46,8 +49,8 @@ SPENT = [("Время", "5 дней", "[факт]"),
 
 
 # ── СЧЁТ ────────────────────────────────────────────────────────────────
-def month(m, k):
-    visits = POOL * SHARE[m] * k
+def month(m, scenario="средне"):
+    visits = VISITS[str(m)][scenario]
     leads = visits * COMM_SHARE * CR_COMM + visits * (1 - COMM_SHARE) * CR_INFO
     rows, lo, hi = [], 0, 0
     for name, share, close, (a, b), rep in STREAMS:
@@ -63,15 +66,15 @@ W = 82
 print("=" * W)
 print("ВОРОНКА ПО ОДНОМУ ГОРОДУ (Санкт-Петербург)")
 print("=" * W)
-print(f"Пул показов без двойного счёта: {POOL:,}".replace(",", " "), "[расчёт]")
+print("Визиты берём из traffic.py — там ядро, позиции и кликабельность")
 print(f"Конверсия: коммерческая страница {CR_COMM*100:.1f} %, справочная {CR_INFO*100:.2f} %  [догадка]")
 print()
 print(f"{'месяц':>7} {'сценарий':<9} {'визиты':>9} {'заявки':>8} {'выручка ₽/мес':>22}")
 print("-" * W)
 table = {}
-for m in (3, 6, 12):
-    for label, k in zip(("плохо", "средне", "хорошо"), SPREAD):
-        v, l, rows, lo, hi = month(m, k)
+for m in (3, 6, 12, 24):
+    for label in ("плохо", "средне", "хорошо"):
+        v, l, rows, lo, hi = month(m, label)
         money = f"{round(lo, -2):,.0f} – {round(hi, -2):,.0f}".replace(",", " ")
         print(f"{m:>7} {label:<9} {round(v):>9} {round(l):>8} {money:>22}")
         if label == "средне":
@@ -105,7 +108,7 @@ print("-" * W)
 for n, v, tag in SPENT:
     print(f"{n:<32} {v:<12} {tag}")
 
-json.dump({"pool": POOL, "months": {str(k): {"visits": v["visits"], "leads": v["leads"],
+json.dump({"months": {str(k): {"visits": v["visits"], "leads": v["leads"],
                                              "lo": v["lo"], "hi": v["hi"]}
                                     for k, v in table.items()}},
           open(pathlib.Path(__file__).parent / "model.json", "w", encoding="utf-8"),
@@ -114,28 +117,50 @@ json.dump({"pool": POOL, "months": {str(k): {"visits": v["visits"], "leads": v["
 
 # ── МАСШТАБ ─────────────────────────────────────────────────────────────
 # Города запускаются не одновременно: каждый следующий отстаёт на квартал.
-# Показан 24-й месяц от старта Петербурга, средний сценарий.
+# К 24-му месяцу от старта Петербурга у каждого города свой возраст, и берётся
+# та строка воронки, до которой он реально дожил. Округляем вниз: город
+# возрастом 21 месяц считается по двенадцатому, а не по двадцать четвёртому.
 CITY_POOL = {"Санкт-Петербург": 1.0, "Екатеринбург": 0.42, "Новосибирск": 0.40,
              "Нижний Новгород": 0.34, "Казань": 0.33, "Самара": 0.30}   # [догадка] доля от пула СПб
+DELAY = [0, 3, 6, 9, 12, 15]      # [догадка] отставание старта, месяцев
+HORIZON = 24
+
+
+def bucket(age):
+    """Ближайшая снизу строка воронки. До третьего месяца денег нет."""
+    for m in (24, 12, 6, 3):
+        if age >= m:
+            return m
+    return None
+
 
 print()
 print("ЕСЛИ ПОВТОРИТЬ В ДРУГИХ ГОРОДАХ")
 print("-" * W)
-print(f"{'город':<20} {'старт':>10} {'к 24-му месяцу, ₽/мес':>26}")
-start = ["сейчас", "+3 мес", "+6 мес", "+9 мес", "+12 мес", "+15 мес"]
+print(f"{'город':<20} {'старт':>10} {'возраст':>9} {'к 24-му месяцу, ₽/мес':>24}")
 tot_lo = tot_hi = 0
-for (city, share), st in zip(CITY_POOL.items(), start):
-    age = {0: 12, 1: 12, 2: 12, 3: 12, 4: 12, 5: 9}[list(CITY_POOL).index(city)]
-    _, _, _, lo, hi = month(12, 1.0)
+for (city, share), d in zip(CITY_POOL.items(), DELAY):
+    age = HORIZON - d
+    m = bucket(age)
+    if m is None:
+        print(f"{city:<20} {'+' + str(d) + ' мес':>10} {age:>7} мес {'ещё ничего':>24}")
+        continue
+    _, _, _, lo, hi = month(m, "средне")
     lo, hi = lo * share, hi * share
-    if age < 12:
-        lo, hi = lo * 0.5, hi * 0.5
-    tot_lo += lo; tot_hi += hi
+    tot_lo += lo
+    tot_hi += hi
     money = f"{round(lo, -2):,.0f} – {round(hi, -2):,.0f}".replace(",", " ")
-    print(f"{city:<20} {st:>10} {money:>26}")
+    st = "сейчас" if d == 0 else f"+{d} мес"
+    print(f"{city:<20} {st:>10} {age:>7} мес {money:>24}")
 print("-" * W)
-print(f"{'ВСЕГО':<20} {'':>10} "
-      f"{f'{round(tot_lo, -3):,.0f} – {round(tot_hi, -3):,.0f}'.replace(',', ' '):>26}")
+print(f"{'ВСЕГО':<20} {'':>10} {'':>11} "
+      f"{f'{round(tot_lo, -3):,.0f} – {round(tot_hi, -3):,.0f}'.replace(',', ' '):>24}")
 print()
 print("Сайт для нового города собирается за неделю тем же конвейером.")
 print("Узкое место — партнёр на месте: обзвон дал одного согласного из пяти.")
+
+json.dump({"cities": {c: {"delay": d, "age": HORIZON - d} for (c, _), d
+                      in zip(CITY_POOL.items(), DELAY)},
+           "total_24": [round(tot_lo, -3), round(tot_hi, -3)]},
+          open(pathlib.Path(__file__).parent / "scale.json", "w", encoding="utf-8"),
+          ensure_ascii=False, indent=1)
